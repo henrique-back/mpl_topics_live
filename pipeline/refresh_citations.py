@@ -1,7 +1,8 @@
 """Update the citation count of every paper of alldata.csv from the Scopus Search API, in get_data/citations.csv.
 
 Run it monthly, and after a full rebuild (clean_data.py). Papers are looked up by EID in batches of BATCH
-(`EID(...) OR ...`, STANDARD view), about 200 requests for 20,000 papers. A paper Scopus does not return (its EID merged
+(`EID(...) OR ...`, STANDARD view, one page each, no cursor), about 800 requests for 20,000 papers. It needs no
+institutional entitlement: without one, Scopus refuses the cursor and pages over 25 results. A paper Scopus does not return (its EID merged
 or withdrawn) keeps its previous count and date; one with no previous row takes the `Cited by` of alldata.csv, dated
 to the last fetch (config.reference_date()). Nothing is written unless every batch was retrieved.
 
@@ -15,18 +16,20 @@ import pandas as pd
 import config
 import fetch_scopus
 
-BATCH = 100
+BATCH = 25  # largest page Scopus serves without an institutional entitlement
 
 
 def scopus_counts(eids):
     """{EID: citation count} of the papers `eids` that Scopus returns."""
     secrets = config.read_secrets()['scopus']
+    headers = {'X-ELS-APIKey': secrets['api_key'], 'Accept': 'application/json'}
     counts = {}
     for start in range(0, len(eids), BATCH):
         query = ' OR '.join(f'EID({eid})' for eid in eids[start:start + BATCH])
-        for entry in fetch_scopus.search(query, secrets['api_key'], secrets.get('insttoken'), view='STANDARD',
-                                         count=BATCH, verbose=False):
-            counts[entry['eid']] = int(entry.get('citedby-count') or 0)
+        page = fetch_scopus.scopus_get({'query': query, 'view': 'STANDARD', 'count': BATCH}, headers)
+        for entry in page.get('entry', []):
+            if 'error' not in entry:
+                counts[entry['eid']] = int(entry.get('citedby-count') or 0)
         print(f"{min(start + BATCH, len(eids))} / {len(eids)} papers", end='\r')
     print()
     return counts
