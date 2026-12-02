@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-02",
+ "title": "Rivers, lakes and fish guts: where microplastics travel and settle",
+ "n_papers": 61,
+ "overview": "This week adds 61 papers, bringing the record for the last 12 weeks to 202 papers in four weekly updates (141 papers in three November updates, 61 in the first December update). Microplastics in rivers and reservoirs was the largest topic over the period (14.4% of papers, against 9.7% across the whole review). Waste policy and public action came next (10.4%), followed by plastic breakdown, removal and recycling (9.9%). Detecting debris with satellites and drones has a much larger share than usual (8.9% against 3.7% overall). This week's eight papers on it include four from one conference, the International Geoscience and Remote Sensing Symposium. Some topics appear less often than in the review as a whole: methods to detect microplastics, harm to seabirds, turtles and mammals, and overviews of human health risks. Only 118 of the 202 papers name a place. China, India, Indonesia, Brazil and the Caspian Sea come up most often, but each appears in only a handful of papers. The papers are spread across 125 journals. Marine Pollution Bulletin published the most, followed by Environmental Pollution, Environmental Science and Technology and the Journal of Hazardous Materials. Two months of updates, with December only just begun, is too short a record to show real trends. Differences between months or weeks are still mostly noise.",
+ "sections": [
+  {
+   "topic": 8,
+   "label": "Pollutants carried by microplastics",
+   "heading": "Weathered plastics become chemically active surfaces",
+   "text": "This week's field studies suggest that plastics change chemically after they are deposited. A nationwide survey in Japan found [microplastics from coated fertilizer pellets on beaches across the country](https://doi.org/10.1021/acs.est.6c08065). They were oxidised, enriched in iron and linked to heavy metals such as chromium, although the detailed analysis covered only one particle. On Caspian Sea beaches, microplastics held up to 30 times more zinc than the surrounding sand, and more lead and cadmium too. A laboratory study found that substances leaching from two plastics cut phosphate binding to an iron mineral by about 60%.",
+   "n_papers": 6
+  },
+  {
+   "topic": 0,
+   "label": "Microplastics in rivers and reservoirs",
+   "heading": "Rivers carry more plastic downstream, but not always",
+   "text": "Several field studies agree that concentrations generally rise downstream. This held along Britain's River Severn, where microplastics did not follow the same pattern as metals, and from Tibetan headwaters down the Yangtze and Yellow rivers. The pattern is not universal: in a preliminary Rhode Island study, a rural lake had the highest levels. In southern China, rough riverbeds held more than half of the stored microplastics while covering about a third of the area. In a [whole-lake experiment](https://doi.org/10.1021/acs.est.6c09040), added particles left the water quickly, sinking to the bottom or washing up on shorelines.",
+   "n_papers": 11
+  },
+  {
+   "topic": 1,
+   "label": "Microplastics eaten by marine fish",
+   "heading": "Plastic and fibres are common in fish from many waters",
+   "text": "Field studies from very different places found widespread contamination. In French Polynesia, [44% of reef fish and tuna contained plastic and 67% contained human-made cellulose fibres](https://doi.org/10.1016/j.hazadv.2026.101738), so non-plastic fibres were the more common contaminant. Two systematic reviews of Brazilian fish found that about a third of the 15,809 fish examined contained microplastics. Both reviews warn that differences in methods make studies hard to compare. Around fish cages in a Chinese bay, water samples close to the cages held about 2.5 times more particles than samples farther away. In Turkish sea bream, particles were never chemically confirmed, and the authors say no causal link to tissue damage can be drawn.",
+   "n_papers": 8
+  },
+  {
+   "topic": 4,
+   "label": "Plastic waste policy and public action",
+   "heading": "Redesigning packaging and fishing gear has costs",
+   "text": "This week's policy papers focus on prevention rather than clean-up. A Perspective from the Philippines argues for refill and reuse systems. These would let people keep buying in small quantities without the single-use sachets that make up much of the local litter. A Yellow Sea trial put alternatives to the test: [biodegradable gillnets caught 60–73% as much as conventional nets](https://doi.org/10.1007/s11160-026-10115-7) and earned about two-thirds of their value. The authors call for wider testing before drawing conclusions. A new Indonesian set of ocean indicators found plastic pollution targets nearly met, but the data quality was only moderate.",
+   "n_papers": 4
+  },
+  {
+   "topic": 3,
+   "label": "Toxic effects on marine organisms",
+   "heading": "Laboratory toxicity results point in different directions",
+   "text": "This week's laboratory studies do not agree on how harmful particles are. In a sea urchin test, [ingestible microplastics were generally no more toxic to embryos than natural sediment particles](https://doi.org/10.1016/j.envpol.2026.129552). This was true for both conventional and compostable plastics, which challenges evidence that relies on unrealistic test particles. In contrast, aged nanoplastics at 5 milligrams per litre caused pits and weak spots in the cell walls of marine algae, and the damage differed between species. A review of tyre wear particles reports that effects on algae range from none, or even stimulation, to inhibited growth.",
+   "n_papers": 3
+  },
+  {
+   "topic": 10,
+   "label": "Overviews and human health risks",
+   "heading": "Health questions are growing, but direct human evidence lacks",
+   "text": "Three reviews share a cautious message. An analysis of 2,068 publications found that 59% appeared in 2024–2025. Health-related terms are increasingly common, but they still come mostly from animal and laboratory toxicology rather than direct studies of people. A guide to risk indices for microplastics in food stresses that these indices compare pollution levels; they are not health-based safety thresholds. A perspective on soil argues that monitoring must go beyond counting particles and record their size, shape and chemical additives before real risk assessments are possible.",
+   "n_papers": 3
+  },
+  {
+   "topic": 9,
+   "label": "Detecting debris with satellites and drones",
+   "heading": "Satellite debris detection improves but transfers poorly",
+   "text": "Most papers here are early-stage, and half are conference papers. Using an automated search for formulas, one team derived a [new satellite index for human-made floating debris](https://doi.org/10.1109/IGARSS60577.2026.11730517). It scored far better than an older index (0.48 against 0.07 on a standard accuracy measure), though both scores remain modest. Another study warns that a machine-learning model estimating microplastics worked well in the murky waters of the Bay of Bengal but failed in the clearer Mediterranean. Its authors conclude that physics-based approaches are needed to monitor the whole globe. Other teams developed camera and drone tools for underwater and coastal cleanup.",
+   "n_papers": 8
+  },
+  {
+   "topic": 6,
+   "label": "Plastic breakdown, removal and recycling",
+   "heading": "Biodegradable plastics shed more microplastics, at first",
+   "text": "A 12-month experiment in river sediment found that [biodegradable plastics broke down faster than polypropylene and released more microplastics](https://doi.org/10.1016/j.jenvman.2026.131357). A blend of two of these plastics shed the most, and the plastics also altered the microbes in the sediment. The authors conclude that being biodegradable does not automatically mean less harm to ecosystems. Another study rates a different bio-based plastic as suitable and low-impact for marine gear. In laboratory tests, bacteria from the Adriatic Sea and from Bali mangroves reduced the weight of polyethylene films by about 7–8% over 30 to 80 days.",
+   "n_papers": 6
+  },
+  {
+   "topic": 11,
+   "label": "Litter on beaches and in mangroves",
+   "heading": "Remote shores receive litter from far away",
+   "text": "Long-term community monitoring on the remote Cocos (Keeling) Islands in the Indian Ocean found that [single-use plastics made up 42% of beach debris](https://doi.org/10.1017/plc.2026.10073). Straws and lids were most of these items, and almost all likely drifted in from elsewhere, so the authors argue that reduction policies need to be international. Staff at a mangrove park in Malaysia also report that debris carried in by currents keeps piling up. A preliminary survey of Philippine mangrove sediments found only five particles, which gives a baseline but little more.",
+   "n_papers": 3
+  }
+ ],
+ "also": "The remaining papers extend the record into other settings. Along the Nile in Egypt, freshwater mussels accumulated microplastics in proportion to their body tissue, and the authors propose them as indicator species. In Auckland, New Zealand, tyre rubber in coastal sediments was higher where sediment conditions favour particles settling and staying. A seawater experiment found that aged biodegradable plastic hosted more potentially disease-causing bacteria than polyethylene. Sediment surveys in the southern Caspian Sea and on Diu Island, India, found that concentrations varied between sites and, on Diu, fell with depth. A global analysis marks places where particles are abundant enough to be worth testing for antibiotic-resistant microbes. Its authors stress that these spots are not confirmed resistance hotspots.",
+ "n_also": 9,
+ "cited": [
+  {
+   "doi": "10.1007/s11160-026-10115-7",
+   "title": "Catch performance of biodegradable PLA gillnets in a mixed-species fishery in the Yellow Sea, China"
+  },
+  {
+   "doi": "10.1016/j.envpol.2026.129552",
+   "title": "Ingestible Microplastics Derived from Conventional and Compostable Plastic Materials Exhibit Similar Embryotoxicity to Naturally Occurring Unpolluted Particles"
+  },
+  {
+   "doi": "10.1016/j.hazadv.2026.101738",
+   "title": "Beyond the tip of the iceberg: widespread plastic and cellulosic contamination in fish consumed by island populations of French Polynesia"
+  },
+  {
+   "doi": "10.1016/j.jenvman.2026.131357",
+   "title": "From plastic fragments to secondary microplastics: Long-term polymer aging and microbial functional responses at the sediment-water interface"
+  },
+  {
+   "doi": "10.1017/plc.2026.10073",
+   "title": "Single-use plastics as the primary source of plastic pollution on a remote island in Western Australia"
+  },
+  {
+   "doi": "10.1021/acs.est.6c08065",
+   "title": "Occurrence and Environmental Weathering of Agricultural Microplastics on Beaches across Japan: Insights into Surface Mineralization and Metal Binding"
+  },
+  {
+   "doi": "10.1021/acs.est.6c09040",
+   "title": "Microplastics Rapidly Sink and Beach in a Whole-Lake Experiment"
+  },
+  {
+   "doi": "10.1109/igarss60577.2026.11730517",
+   "title": "Evolutionary Discovery of Novel Spectral Index for Anthropogenic Marine Debris Detection"
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "taxonomy": "v2.0"
+}
