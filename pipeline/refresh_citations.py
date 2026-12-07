@@ -10,6 +10,7 @@ to the last fetch (config.reference_date()). Nothing is written unless every bat
 """
 import argparse
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
@@ -17,20 +18,25 @@ import config
 import fetch_scopus
 
 BATCH = 25  # largest page Scopus serves without an institutional entitlement
+WORKERS = 6  # parallel requests; Scopus throttles above ~9 per second (scopus_get retries on 429)
 
 
 def scopus_counts(eids):
     """{EID: citation count} of the papers `eids` that Scopus returns."""
     secrets = config.read_secrets()['scopus']
     headers = {'X-ELS-APIKey': secrets['api_key'], 'Accept': 'application/json'}
-    counts = {}
-    for start in range(0, len(eids), BATCH):
+
+    def batch(start):
         query = ' OR '.join(f'EID({eid})' for eid in eids[start:start + BATCH])
-        page = fetch_scopus.scopus_get({'query': query, 'view': 'STANDARD', 'count': BATCH}, headers)
-        for entry in page.get('entry', []):
-            if 'error' not in entry:
-                counts[entry['eid']] = int(entry.get('citedby-count') or 0)
-        print(f"{min(start + BATCH, len(eids))} / {len(eids)} papers", end='\r')
+        return fetch_scopus.scopus_get({'query': query, 'view': 'STANDARD', 'count': BATCH}, headers)
+
+    counts = {}
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for n, page in enumerate(pool.map(batch, range(0, len(eids), BATCH)), 1):
+            for entry in page.get('entry', []):
+                if 'error' not in entry:
+                    counts[entry['eid']] = int(entry.get('citedby-count') or 0)
+            print(f"{min(n * BATCH, len(eids))} / {len(eids)} papers", end='\r')
     print()
     return counts
 
