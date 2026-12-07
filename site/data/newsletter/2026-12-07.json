@@ -1,0 +1,102 @@
+{
+ "date": "2026-12-07",
+ "title": "Drones and AI spot plastic; caps from Africa reach Brazil's islands",
+ "n_papers": 51,
+ "overview": "This week adds 51 papers, bringing the living review to 253 papers over the last five weekly updates: 141 in November (three updates) and 112 so far in December (two updates, so the month is incomplete). Over these 12 weeks, the largest share of papers looked at microplastics in rivers and reservoirs (13 percent). Next came detecting debris with satellites, drones and artificial intelligence (11.5 percent), then plastic waste policy and public action (9.5 percent). Debris detection stands out: it makes up 11.5 percent of recent papers, compared with under 4 percent of the review as a whole, and this week alone brought 11 such papers, many from engineering conferences. Studies on harm to seabirds, turtles and marine mammals, broad overviews and human health risks, and toxic effects on marine life are rarer than in the full literature. With only five weeks of data, these differences may be noise, and the record is too short to show real trends. Only 139 of the 253 papers name a place. India, China, Brazil and Indonesia are named most often, followed by the Atlantic, the Caspian Sea and Africa. Marine Pollution Bulletin published the most papers by a clear margin, ahead of Environmental Pollution and Environmental Science and Technology. This week, one book on microplastics in animal and human physiology contributed five chapters.",
+ "sections": [
+  {
+   "topic": 2,
+   "label": "Microplastics in coastal and open seas",
+   "heading": "More particles do not always mean more risk",
+   "text": "Field surveys this week covered sediments and seawater in India, Malaysia, Argentina, the Yellow Sea and a marine protected area in Cyprus. Fibres were the most common particle type almost everywhere, often nylon that the authors link to fishing gear and textiles. Along India's Coromandel Coast, the sites with the most particles were not the riskiest ones: [the highest estimated ecological risk came from a few hazardous rubbers](https://doi.org/10.1016/j.gr.2026.10.017) found at a less polluted beach. Divers in Cyprus found plastic litter piling up where party boats stop, and the no-take zone, where fishing is banned, had no less litter than other zones.",
+   "n_papers": 5
+  },
+  {
+   "topic": 9,
+   "label": "Detecting debris with satellites and drones",
+   "heading": "Detection tools look strong until tested elsewhere",
+   "text": "This was the biggest topic of the week. Most papers propose deep-learning detectors for drone, underwater or river-camera images and report accuracy above 95 percent, but only on the image sets they were trained on. Two papers test detectors more strictly and get more modest results. In one, [a detector's score fell by half on videos from new sources](https://doi.org/10.1016/j.array.2026.101538). In the other, [satellite models trained on global data did little better than chance in the Philippines and Africa](https://doi.org/10.1109/IBCAST71075.2026.11761721), where murky water makes floating debris look like water. Together, these results suggest the headline accuracy figures should be read with caution.",
+   "n_papers": 11
+  },
+  {
+   "topic": 1,
+   "label": "Microplastics eaten by marine fish",
+   "heading": "Microplastics found beyond the gut",
+   "text": "A systematic review of 89 studies found [microplastics reported in organs beyond the gut in fish, seals, whales, sharks, seabirds and sea turtles](https://doi.org/10.1016/j.envpol.2026.129613), such as hearts, spleens and blubber. The authors stress that finding particles in an organ does not prove they moved there, and that methods vary too much between studies to compare them. In Sri Lanka, microplastics were found in the guts of all 30 fish sampled and in most muscle samples, but levels did not rise up the food chain. In a Polish reservoir, the procedure blanks were contaminated too, which makes counts harder to interpret.",
+   "n_papers": 3
+  },
+  {
+   "topic": 3,
+   "label": "Toxic effects on marine organisms",
+   "heading": "Effects may differ between males and females",
+   "text": "Two laboratory experiments lasting 28 days suggest that an animal's sex can change how it responds to microplastics. In marine medaka, a small fish, polystyrene particles combined with nonylphenol, an industrial chemical, changed the activity of liver genes, and the effects differed between females and males. In a reef-building marine worm from the Adriatic Sea, [exposed females showed stress responses earlier and for longer than males](https://doi.org/10.1016/j.marpolbul.2026.120596). The authors call these results exploratory because of the tank design. This topic also included a beach survey in the Maldives and a book chapter on immune effects.",
+   "n_papers": 4
+  },
+  {
+   "topic": 11,
+   "label": "Litter on beaches and in mangroves",
+   "heading": "Bottle caps travel from Africa to Brazil",
+   "text": "On the windward beaches of Fernando de Noronha, a Brazilian island group, almost all of the 1,595 items collected were bottle caps. Of the items whose brand could be traced, nearly all came from brands not sold in Brazil, mostly from the Democratic Republic of the Congo and Angola. Drift simulations point to [an ocean current carrying plastic across the Atlantic](https://doi.org/10.1016/j.marpolbul.2026.120663). Beaches in Lima, Peru, were rated clean, but some litter carried barnacles and fish eggs. A review of 196 sources found more microplastics in mangrove and seagrass sediments than in bare sediments. However, no field study has yet shown that this reduces the carbon these habitats store.",
+   "n_papers": 3
+  },
+  {
+   "topic": 5,
+   "label": "Methods to detect and identify microplastics",
+   "heading": "Reference libraries and cleaner sample preparation",
+   "text": "Several papers build shared tools for identifying plastics. These include a freely available library of 2,010 infrared spectra (light-absorption fingerprints of plastics) from Arctic microplastics and [a spectral library and visual key for paint particles](https://doi.org/10.1186/s43591-026-00222-4). Paint is thought to be a major but under-counted source of microplastics. The visual key was 92 percent accurate on real environmental particles, but the machine-learning model was only 55 percent accurate. Other studies refined salt-based separation of plastics from river sediment and used fluorescent dyes to tell tiny plastic beads apart from microbes in wastewater. An Irish Sea study measured plastic polymers together with more than 100 plastic additives.",
+   "n_papers": 8
+  },
+  {
+   "topic": 0,
+   "label": "Microplastics in rivers and reservoirs",
+   "heading": "Monsoon peaks and sampling problems",
+   "text": "In India's Himalayan Tons River, microplastic levels in water and sediment peaked during the monsoon. Polyethylene, polyester and polycarbonate were the most common plastics, and the authors judged the risk to be moderate to high. The other papers in this group are mostly about the sea. A computer simulation showed that wind-driven surface currents can make standard net and bottle samples of microplastics vary widely, depending on how they are taken. A review argues that inconsistent field methods hold back transport models. A paper on using driftwood for coastal protection was also grouped here.",
+   "n_papers": 4
+  },
+  {
+   "topic": 4,
+   "label": "Plastic waste policy and public action",
+   "heading": "Emotions, stories and silos",
+   "text": "This week's three social-science papers looked at people rather than plastic. A survey found that adding compassion for the ocean and perceived threat to a standard model of behaviour improved how well it explained adolescent girls' intentions to act on marine debris. The study measured intentions, not actual behaviour. Interviews with people involved in managing marine debris found that each group tells a different story about the causes and solutions, which keeps them working separately. In Norway, 16 university students gained practical knowledge about plastics during internships, but showed less ethical and global reflection.",
+   "n_papers": 3
+  }
+ ],
+ "also": "Other papers widened the picture. Researchers reported [the first cases of plastitar on Brazil's coast](https://doi.org/10.1016/j.marpolbul.2026.120666). Plastitar is plastic stuck together with oil. Chemical tests linked some samples to earlier oil spills and possible illegal discharges. Seafloor litter around Britain and France hosted 363 kinds of organisms, with more variety near the coast. Very few were non-native species, which suggests seafloor litter may matter less for spreading invasive species than floating debris. In an outdoor pot experiment, polystyrene particles reduced photosynthesis in young mangrove plants. Fish from an Indonesian lake had more particles in their gills than in their guts. Several book chapters summarise food-chain transfer and ways to reduce harm.",
+ "n_also": 10,
+ "cited": [
+  {
+   "doi": "10.1016/j.array.2026.101538",
+   "title": "Open-vocabulary detection of floating marine debris in video: A held-out benchmark and practical guide"
+  },
+  {
+   "doi": "10.1016/j.envpol.2026.129613",
+   "title": "Exploring the Occurrence of Microplastic Translocation in Marine Vertebrates with Guidelines for Harmonisation"
+  },
+  {
+   "doi": "10.1016/j.gr.2026.10.017",
+   "title": "Multidimensional assessment of microplastic contamination along the Coromandel Coast, India: Integrating polymer-specific hazard indices and ecological diversity"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120596",
+   "title": "Sex-related biochemical response to chronic microplastic exposure in the reef-building polychaete Sabellaria spinulosa (Leuckart, 1849)"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120663",
+   "title": "Fernando de Noronha oceanic archipelago as sentinel site for transboundary marine litter in the tropical Atlantic"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120666",
+   "title": "Plastic-oiled debris and plastitar: an environmental threat to the Brazilian coast"
+  },
+  {
+   "doi": "10.1109/ibcast71075.2026.11761721",
+   "title": "Why Global Marine Debris Models Fail Regionally: Spectral Dichotomy and the Limits of SAR-Optical Fusion"
+  },
+  {
+   "doi": "10.1186/s43591-026-00222-4",
+   "title": "A Paint Library of Plastic Particles (PLoPP): a spectral library, visual key, and machine learning model for paint microplastic identification"
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "taxonomy": "v2.0"
+}
