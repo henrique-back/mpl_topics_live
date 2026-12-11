@@ -178,111 +178,140 @@
 
   <!-- Methods -->
   <section class="tab methods" id="tab-methods" hidden>
-    <h2>How this review works</h2>
-    <p>The review covers the scientific papers indexed in <a href="https://www.scopus.com">Scopus</a> that mention
-      marine debris, plastic pollution, microplastics, nanoplastics, microfibres or plastic pellets together with the
-      sea, the coast, the ocean or sediments. It started from <span data-meta="n_papers"></span> papers and grows
-      every week.</p>
-    <ol>
-      <li><strong>Collecting papers.</strong> Every Monday, the papers added to Scopus during the past week are
-        fetched with their abstracts; duplicates and papers without an abstract are left out.</li>
-      <li><strong>Grouping papers into topics.</strong> Each abstract is turned into a numerical “fingerprint” of its
-        meaning by a language model (<span data-meta="encoder"></span>), and papers with similar fingerprints are
-        grouped into topics by a clustering algorithm (BERTopic with UMAP and HDBSCAN). The detailed topics are then
-        merged, most similar first, into medium and broad topics. New papers join the topic of the most similar
-        existing papers; the topics themselves are only rebuilt from scratch occasionally (see below).</li>
-      <li><strong>Naming topics.</strong> Each topic is named and described by an AI model (Claude), from its
-        characteristic words and its most typical abstracts.</li>
-      <li><strong>Locating papers.</strong> Place names in each abstract are recognised automatically, looked up in
-        the GeoNames gazetteer and assigned to the nearest ocean basin; a paper belongs to the basin most of its places
-        fall in.</li>
-      <li><strong>Citations.</strong> Citation counts come from Scopus and are refreshed monthly. To compare papers of
-        different ages, citations are divided by the paper’s age, and papers younger than
-        <span class="min-age"></span> years are left out of citation analyses.</li>
-    </ol>
-    <p>The topic search compares the meaning of a search with each topic’s name, description and characteristic words,
-      using a small language model (<span data-meta="search_model"></span>) that runs in your browser, so searches are
-      not sent anywhere. It finds topics, not individual papers or places.</p>
-
-    <h2>How reliable are the topics?</h2>
-    <div id="quality"></div>
-
-    <h2>Versions of the topics</h2>
-    <p>The topics are rebuilt from scratch only when many new papers no longer fit them; each rebuild starts a new
-      version. Between rebuilds, papers are added to the existing topics and past assignments never change.</p>
-    <div id="versions"></div>
-
-    <h2>Limitations</h2>
-    <ul>
-      <li><strong>Coverage.</strong> Only papers indexed by Scopus and matching the search are included; books,
-        reports and papers in other databases are not.</li>
-      <li><strong>Locations.</strong> Basins are inferred from the place names in abstracts, which can be missing,
-        ambiguous (a city name shared by two countries) or about where the authors work rather than where they
-        sampled. <span data-meta="no_basin_share"></span> of papers name no ocean place at all.</li>
-      <li><strong>Topics.</strong> Topics are statistical groupings of similar abstracts, not an expert
-        classification. A paper belongs to a single topic even when it touches several, and about
-        <span data-meta="outlier_share"></span> of papers fit no topic well and are left out of the topic charts.</li>
-      <li><strong>Citations.</strong> Citation counts favour older papers and fields with more researchers; the
-        median and Gini coefficient describe each topic’s citations, not the quality of its research.</li>
-      <li><strong>AI-written text.</strong> Topic names, descriptions and the weekly newsletter are written by an AI
-        model (<span data-meta="labels_model"></span>) and published without human review. They can be inaccurate.</li>
-    </ul>
-
-    <h2>Data and code</h2>
-    <p>The code and data of this review are open: <a href="https://github.com/henrique-back/mpl_topics_live">github.com/henrique-back/mpl_topics_live</a>.
-      It continues the analysis of an earlier study (<a href="https://doi.org/10.2139/ssrn.5332715">preprint on SSRN</a>;
-      code at <a href="https://github.com/henrique-back/mpl_topics">github.com/henrique-back/mpl_topics</a>).</p>
-
-    <h2>References</h2>
-    <ul class="references">
-      <li><strong>Scopus</strong>, the source of papers, abstracts and citation counts.
-        <a href="https://www.scopus.com">scopus.com</a></li>
-      <li><strong>Qwen3-Embedding</strong>, the language model that turns abstracts into fingerprints.
-        <a href="https://huggingface.co/Qwen/Qwen3-Embedding-4B">huggingface.co/Qwen/Qwen3-Embedding-4B</a></li>
-      <li><strong>BERTopic</strong>, the topic-modelling framework.
-        <a href="https://maartengr.github.io/BERTopic/index.html">maartengr.github.io/BERTopic</a></li>
-      <li><strong>UMAP</strong>, which reduces the fingerprints to a few dimensions before clustering and draws the
-        map of the research. <a href="https://umap-learn.readthedocs.io/en/latest/">umap-learn.readthedocs.io</a></li>
-      <li><strong>HDBSCAN</strong>, the clustering algorithm that finds the topics.
-        <a href="https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html">hdbscan.readthedocs.io</a></li>
-      <li><strong>Consensus clustering.</strong> The topics combine many runs of UMAP and HDBSCAN by evidence
-        accumulation: Fred, A. L. N. and Jain, A. K. (2005). Combining multiple clusterings using evidence
-        accumulation. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 27(6), 835-850.
-        <a href="https://doi.org/10.1109/TPAMI.2005.113">doi.org/10.1109/TPAMI.2005.113</a></li>
-      <li><strong>spaCy</strong>, which recognises place names in the abstracts.
-        <a href="https://spacy.io">spacy.io</a></li>
-      <li><strong>GeoNames</strong>, the gazetteer that gives each place its coordinates.
-        <a href="https://www.geonames.org">geonames.org</a></li>
-    </ul>
+    <section class="doc">
+      <h2>How this review works</h2>
+      <div class="doc-body">
+        <p>The review covers the scientific papers indexed in <a href="https://www.scopus.com">Scopus</a> that mention
+          marine debris, plastic pollution, microplastics, nanoplastics, microfibres or plastic pellets together with the
+          sea, the coast, the ocean or sediments. It started from <span data-meta="n_papers"></span> papers and grows
+          every week.</p>
+        <ol>
+          <li><strong>Collecting papers.</strong> Every Monday, the papers added to Scopus during the past week are
+            fetched with their abstracts; duplicates and papers without an abstract are left out.</li>
+          <li><strong>Grouping papers into topics.</strong> Each abstract is turned into a numerical “fingerprint” of its
+            meaning by a language model (<span data-meta="encoder"></span>), and papers with similar fingerprints are
+            grouped into topics by a clustering algorithm (BERTopic with UMAP and HDBSCAN). The detailed topics are then
+            merged, most similar first, into medium and broad topics. New papers join the topic of the most similar
+            existing papers; the topics themselves are only rebuilt from scratch occasionally (see below).</li>
+          <li><strong>Naming topics.</strong> Each topic is named and described by an AI model (Claude), from its
+            characteristic words and its most typical abstracts.</li>
+          <li><strong>Locating papers.</strong> Place names in each abstract are recognised automatically, looked up in
+            the GeoNames gazetteer and assigned to the nearest ocean basin; a paper belongs to the basin most of its places
+            fall in.</li>
+          <li><strong>Citations.</strong> Citation counts come from Scopus and are refreshed monthly. To compare papers of
+            different ages, citations are divided by the paper’s age, and papers younger than
+            <span class="min-age"></span> years are left out of citation analyses.</li>
+        </ol>
+        <p>The topic search compares the meaning of a search with each topic’s name, description and characteristic words,
+          using a small language model (<span data-meta="search_model"></span>) that runs in your browser, so searches are
+          not sent anywhere. It finds topics, not individual papers or places.</p>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>How reliable are the topics?</h2>
+      <div class="doc-body">
+        <div id="quality"></div>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>Versions of the topics</h2>
+      <div class="doc-body">
+        <p>The topics are rebuilt from scratch only when many new papers no longer fit them; each rebuild starts a new
+          version. Between rebuilds, papers are added to the existing topics and past assignments never change.</p>
+        <div id="versions"></div>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>Limitations</h2>
+      <div class="doc-body">
+        <ul>
+          <li><strong>Coverage.</strong> Only papers indexed by Scopus and matching the search are included; books,
+            reports and papers in other databases are not.</li>
+          <li><strong>Locations.</strong> Basins are inferred from the place names in abstracts, which can be missing,
+            ambiguous (a city name shared by two countries) or about where the authors work rather than where they
+            sampled. <span data-meta="no_basin_share"></span> of papers name no ocean place at all.</li>
+          <li><strong>Topics.</strong> Topics are statistical groupings of similar abstracts, not an expert
+            classification. A paper belongs to a single topic even when it touches several, and about
+            <span data-meta="outlier_share"></span> of papers fit no topic well and are left out of the topic charts.</li>
+          <li><strong>Citations.</strong> Citation counts favour older papers and fields with more researchers; the
+            median and Gini coefficient describe each topic’s citations, not the quality of its research.</li>
+          <li><strong>AI-written text.</strong> Topic names, descriptions and the weekly newsletter are written by an AI
+            model (<span data-meta="labels_model"></span>) and published without human review. They can be inaccurate.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>Data and code</h2>
+      <div class="doc-body">
+        <p>The code and data of this review are open: <a href="https://github.com/henrique-back/mpl_topics_live">github.com/henrique-back/mpl_topics_live</a>.
+          It continues the analysis of an earlier study (<a href="https://doi.org/10.2139/ssrn.5332715">preprint on SSRN</a>;
+          code at <a href="https://github.com/henrique-back/mpl_topics">github.com/henrique-back/mpl_topics</a>).</p>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>References</h2>
+      <div class="doc-body">
+        <ul class="references">
+          <li><strong>Scopus</strong>, the source of papers, abstracts and citation counts.
+            <a href="https://www.scopus.com">scopus.com</a></li>
+          <li><strong>Qwen3-Embedding</strong>, the language model that turns abstracts into fingerprints.
+            <a href="https://huggingface.co/Qwen/Qwen3-Embedding-4B">huggingface.co/Qwen/Qwen3-Embedding-4B</a></li>
+          <li><strong>BERTopic</strong>, the topic-modelling framework.
+            <a href="https://maartengr.github.io/BERTopic/index.html">maartengr.github.io/BERTopic</a></li>
+          <li><strong>UMAP</strong>, which reduces the fingerprints to a few dimensions before clustering and draws the
+            map of the research. <a href="https://umap-learn.readthedocs.io/en/latest/">umap-learn.readthedocs.io</a></li>
+          <li><strong>HDBSCAN</strong>, the clustering algorithm that finds the topics.
+            <a href="https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html">hdbscan.readthedocs.io</a></li>
+          <li><strong>Consensus clustering.</strong> The topics combine many runs of UMAP and HDBSCAN by evidence
+            accumulation: Fred, A. L. N. and Jain, A. K. (2005). Combining multiple clusterings using evidence
+            accumulation. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 27(6), 835-850.
+            <a href="https://doi.org/10.1109/TPAMI.2005.113">doi.org/10.1109/TPAMI.2005.113</a></li>
+          <li><strong>spaCy</strong>, which recognises place names in the abstracts.
+            <a href="https://spacy.io">spacy.io</a></li>
+          <li><strong>GeoNames</strong>, the gazetteer that gives each place its coordinates.
+            <a href="https://www.geonames.org">geonames.org</a></li>
+        </ul>
+      </div>
+    </section>
   </section>
 
   <!-- About -->
   <section class="tab methods" id="tab-about" hidden>
-    <h2>About</h2>
-    <p>The Marine Plastics Research Monitor is made and maintained by <strong>Henrique Back</strong>. It grew out of a
-      topic-modelling study of the microplastics literature and keeps that analysis running as new papers come out, so
-      that researchers, policy makers and the public can see what is being studied, where, and how much.</p>
-    <p>The work was developed in partnership with the
-      <a href="https://labeco.ufsc.br/veleiro/">Laboratório de Engenharia e Ciências Oceânicas (LabECO)</a> of the
-      Universidade Federal de Santa Catarina (UFSC), Brazil, and the <a href="https://mers.uab.cat">MERS research
-      group</a> of the Institute of Environmental Science and Technology of the Universitat Autònoma de Barcelona
-      (ICTA-UAB), Spain.</p>
-
-    <h2>The study</h2>
-    <p>The method and the first results are described in a preprint by Henrique de Medeiros Back, Michael Grelaud,
-      Orestes Estevam Alarcon and Patrizia Ziveri. Please cite it when you use this review:</p>
-    <p class="citation">Back, H. de M., Grelaud, M., Alarcon, O. E. and Ziveri, P. Decoding the Evolution of Marine
-      Plastic Litter Research with Large Language Models. Preprint, SSRN.
-      <a href="https://doi.org/10.2139/ssrn.5332715">doi.org/10.2139/ssrn.5332715</a></p>
-
-    <h2>Contact</h2>
-    <p>Questions, corrections or ideas are welcome, including reports of a wrongly named topic or an error in the
-      newsletter.</p>
-    <ul class="contact">
-      <li>Email: <a href="mailto:henriback2@gmail.com">henriback2@gmail.com</a></li>
-      <li>LinkedIn: <a href="https://www.linkedin.com/in/henriback/">linkedin.com/in/henriback</a></li>
-      <li>GitHub: <a href="https://github.com/henrique-back">github.com/henrique-back</a></li>
-    </ul>
+    <section class="doc">
+      <h2>About</h2>
+      <div class="doc-body">
+        <p>The Marine Plastics Research Monitor is made and maintained by <strong>Henrique Back</strong>. It grew out of a
+          topic-modelling study of the microplastics literature and keeps that analysis running as new papers come out, so
+          that researchers, policy makers and the public can see what is being studied, where, and how much.</p>
+        <p>The work was developed in partnership with the
+          <a href="https://labeco.ufsc.br/veleiro/">Laboratório de Engenharia e Ciências Oceânicas (LabECO)</a> of the
+          Universidade Federal de Santa Catarina (UFSC), Brazil, and the <a href="https://mers.uab.cat">MERS research
+          group</a> of the Institute of Environmental Science and Technology of the Universitat Autònoma de Barcelona
+          (ICTA-UAB), Spain.</p>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>The study</h2>
+      <div class="doc-body">
+        <p>The method and the first results are described in a preprint by Henrique de Medeiros Back, Michael Grelaud,
+          Orestes Estevam Alarcon and Patrizia Ziveri. Please cite it when you use this review:</p>
+        <p class="citation">Back, H. de M., Grelaud, M., Alarcon, O. E. and Ziveri, P. Decoding the Evolution of Marine
+          Plastic Litter Research with Large Language Models. Preprint, SSRN.
+          <a href="https://doi.org/10.2139/ssrn.5332715">doi.org/10.2139/ssrn.5332715</a></p>
+      </div>
+    </section>
+    <section class="doc">
+      <h2>Contact</h2>
+      <div class="doc-body">
+        <p>Questions, corrections or ideas are welcome, including reports of a wrongly named topic or an error in the
+          newsletter.</p>
+        <ul class="contact">
+          <li>Email: <a href="mailto:henriback2@gmail.com">henriback2@gmail.com</a></li>
+          <li>LinkedIn: <a href="https://www.linkedin.com/in/henriback/">linkedin.com/in/henriback</a></li>
+          <li>GitHub: <a href="https://github.com/henrique-back">github.com/henrique-back</a></li>
+        </ul>
+      </div>
+    </section>
   </section>
 </main>
 

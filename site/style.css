@@ -195,9 +195,18 @@ details[open] summary { margin-bottom: var(--space-md); }
 .note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Methods and About: a long document on the slate */
-.methods { max-width: 62ch; }
-.methods h2 { max-width: none; margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); font-size: var(--text-xl); }
-.methods h2:first-child { margin-top: 0; }
+/* Each section: its heading on the left third, its text beside it, a rule across both */
+.doc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--gap-columns); align-items: start;
+  padding-top: var(--space-md); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.doc + .doc { margin-top: var(--space-2xl); }
+.doc > h2 { max-width: none; padding-right: var(--space-lg); font-size: var(--text-xl); }
+.doc-body { min-width: 0; }
+.doc-body p, .doc-body > ol, .doc-body > ul { max-width: 65ch; }
+.doc-body > :first-child, .doc-body > div:first-child > :first-child { margin-top: 0; }
+@media (max-width: 60rem) {
+  .doc { display: block; }
+  .doc > h2 { margin-bottom: var(--space-sm); }
+}
 .methods p, .methods li { font-size: var(--text-prose); line-height: 1.65; }
 .methods p { margin-bottom: var(--space-md); }
 .methods ol, .methods ul { padding-left: 1.2em; }
