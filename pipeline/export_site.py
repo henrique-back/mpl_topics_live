@@ -57,8 +57,8 @@ BASIN_DISPLAY = {'Mediteranean': 'Mediterranean Sea', 'Equatorial Pac': 'Equator
                  'Equatorial Atlant': 'Equatorial Atlantic', 'Equatorial Indian': 'Equatorial Indian',
                  'Arctic': 'Arctic Ocean', 'Antarctic': 'Southern Ocean (Antarctic)', 'Unknown': NO_BASIN}
 # Light-theme colours of site/style.css, for the link preview
-SHARE_COLORS = {'page': '#f9f9f7', 'surface': '#fcfcfb', 'ink': '#0b0b0b', 'ink-2': '#52514e', 'land': '#e1e0d9',
-                'ramp': ['#cde2fb', '#6da7ec', '#256abf', '#0d366b']}  # --seq-100, 300, 500, 700, as the basin map
+SHARE_COLORS = {'page': '#f2f6f8', 'surface': '#fbfdff', 'ink': '#0d1c2a', 'ink-2': '#4c5760', 'land': '#e4d6ba',
+                'ramp': ['#d0edfa', '#71b0d6', '#316a9c', '#163056']}  # site/tokens.css, light: --color-paper, -sheet, -ink, -muted, -land, --color-depth-1, 3, 5, 7
 
 
 def write(name, obj):

@@ -15,6 +15,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="World map of the number of microplastics papers per ocean basin">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
 </head>
@@ -36,7 +39,7 @@
       <div>
         <h1>Marine Plastics Research Monitor</h1>
         <p class="lede">A living review of the scientific literature on microplastics and marine plastic pollution.
-          Every week, newly published papers are added, sorted into research topics and located in the world's ocean
+          Every week, newly published papers are added, sorted into research topics and located in the world’s ocean
           basins.</p>
       </div>
       <div class="tiles" id="tiles"></div>
@@ -49,12 +52,12 @@
   <!-- This week: the newsletter -->
   <section class="tab" id="tab-week">
     <p class="notice">This newsletter is written automatically by an AI model (Claude) from the abstracts of the
-      week's papers, and is not reviewed before publication. It can contain errors: follow the links to the papers
+      week’s papers, and is not reviewed before publication. It can contain errors: follow the links to the papers
       before relying on a statement.</p>
     <div class="grid-2 week-layout" id="week-layout">
       <div id="issue"></div>
       <aside>
-        <h3>Past issues</h3>
+        <h2 class="archive-head">Past issues</h2>
         <ul class="archive" id="archive"></ul>
       </aside>
     </div>
@@ -64,7 +67,7 @@
   <section class="tab" id="tab-explore" hidden>
     <div class="controls">
       <div>
-        <label id="level-label">Topic detail</label><br>
+        <label id="level-label">Topic detail</label>
         <div class="segmented" role="group" aria-labelledby="level-label" id="level-switch">
           <button type="button" data-level="coarse">Broad</button>
           <button type="button" data-level="mid">Medium</button>
@@ -72,7 +75,7 @@
         </div>
       </div>
       <div class="search" id="search">
-        <label for="topic-search">Search topics</label><br>
+        <label for="topic-search">Search topics</label>
         <input type="search" class="topic-search" id="topic-search" placeholder="e.g. fish, human health, AI"
           autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results"
           aria-autocomplete="list">
@@ -81,16 +84,16 @@
           <ul class="search-results" id="search-results" role="listbox" aria-label="Matching topics"></ul>
         </div>
       </div>
-      <div style="flex: 1 1 280px; min-width: 0;">
-        <label for="topic-select">Topic</label><br>
+      <div class="control-topic">
+        <label for="topic-select">Topic</label>
         <select class="topic-select" id="topic-select"></select>
       </div>
     </div>
 
-    <div class="grid-2 topics-layout">
+    <div class="grid-2 topics-layout sheet atlas">
       <div class="card">
         <h2>Research topics</h2>
-        <p class="how">The papers are grouped into topics at three levels of detail, chosen above. Each segment's
+        <p class="how">The papers are grouped into topics at three levels of detail, chosen above. Each segment’s
           size is its number of papers. Click a topic to select it and open its more detailed subtopics around it;
           click the centre to go back.</p>
         <div class="chart tall" id="sunburst"></div>
@@ -110,14 +113,14 @@
       <h2>How the topics grew</h2>
       <p class="how">Papers published per year in each topic (grey lines), with the selected topic highlighted. The
         current year is left out because it is still incomplete.</p>
-      <div class="segmented" role="group" aria-label="Scale" id="time-mode" style="margin-bottom:8px">
+      <div class="segmented" role="group" aria-label="Scale" id="time-mode" class="time-mode">
         <button type="button" data-mode="count" aria-pressed="true">Papers per year</button>
         <button type="button" data-mode="share">Share of all papers</button>
       </div>
       <div class="chart" id="over-time"></div>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-2 well">
       <div class="card">
         <h2>Where in the ocean</h2>
         <p class="how">Papers per ocean basin, from the places named in their abstracts. Darker basins have more
@@ -132,10 +135,10 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card sheet">
       <h2>Topics by ocean basin</h2>
       <p class="how">Number of papers of each topic (rows) in each basin (columns); darker cells have more papers,
-        on a logarithmic scale so that small counts stay visible. "No basin" holds the papers that name no ocean
+        on a logarithmic scale so that small counts stay visible. “No basin” holds the papers that name no ocean
         place, such as laboratory, freshwater or land studies.</p>
       <div class="scroll-x"><div class="chart" id="heatmap"></div></div>
     </div>
@@ -144,13 +147,13 @@
       <div class="card">
         <h2>Citation impact</h2>
         <p class="how">Median citations per year of the papers of each topic, counting only papers at least
-          <span class="min-age"></span> years old. Higher means the topic's typical paper is cited more often; citation
+          <span class="min-age"></span> years old. Higher means the topic’s typical paper is cited more often; citation
           habits differ between fields, so compare with care.</p>
         <div class="chart tall" id="impact"></div>
       </div>
       <div class="card">
         <h2>How concentrated attention is</h2>
-        <p class="how">Each curve sorts a topic's papers from least to most cited and shows the share of all its
+        <p class="how">Each curve sorts a topic’s papers from least to most cited and shows the share of all its
           citations held by the least-cited share of papers. The further a curve sags below the diagonal (perfect
           equality), the more the citations go to a few papers.</p>
         <div class="chart tall" id="lorenz"></div>
@@ -159,7 +162,7 @@
 
     <div class="card">
       <h2>Citation inequality over time</h2>
-      <p class="how">The Gini coefficient of the citations per year of each topic's papers, by publication year: 0
+      <p class="how">The Gini coefficient of the citations per year of each topic’s papers, by publication year: 0
         means every paper is cited equally, 1 that one paper gets all the citations. Shown only for topic-years with at
         least <span class="min-gini"></span> cited papers, as fewer give unreliable values.</p>
       <div class="chart" id="gini"></div>
@@ -183,7 +186,7 @@
     <ol>
       <li><strong>Collecting papers.</strong> Every Monday, the papers added to Scopus during the past week are
         fetched with their abstracts; duplicates and papers without an abstract are left out.</li>
-      <li><strong>Grouping papers into topics.</strong> Each abstract is turned into a numerical "fingerprint" of its
+      <li><strong>Grouping papers into topics.</strong> Each abstract is turned into a numerical “fingerprint” of its
         meaning by a language model (<span data-meta="encoder"></span>), and papers with similar fingerprints are
         grouped into topics by a clustering algorithm (BERTopic with UMAP and HDBSCAN). The detailed topics are then
         merged, most similar first, into medium and broad topics. New papers join the topic of the most similar
@@ -194,10 +197,10 @@
         the GeoNames gazetteer and assigned to the nearest ocean basin; a paper belongs to the basin most of its places
         fall in.</li>
       <li><strong>Citations.</strong> Citation counts come from Scopus and are refreshed monthly. To compare papers of
-        different ages, citations are divided by the paper's age, and papers younger than
+        different ages, citations are divided by the paper’s age, and papers younger than
         <span class="min-age"></span> years are left out of citation analyses.</li>
     </ol>
-    <p>The topic search compares the meaning of a search with each topic's name, description and characteristic words,
+    <p>The topic search compares the meaning of a search with each topic’s name, description and characteristic words,
       using a small language model (<span data-meta="search_model"></span>) that runs in your browser, so searches are
       not sent anywhere. It finds topics, not individual papers or places.</p>
 
@@ -220,7 +223,7 @@
         classification. A paper belongs to a single topic even when it touches several, and about
         <span data-meta="outlier_share"></span> of papers fit no topic well and are left out of the topic charts.</li>
       <li><strong>Citations.</strong> Citation counts favour older papers and fields with more researchers; the
-        median and Gini coefficient describe each topic's citations, not the quality of its research.</li>
+        median and Gini coefficient describe each topic’s citations, not the quality of its research.</li>
       <li><strong>AI-written text.</strong> Topic names, descriptions and the weekly newsletter are written by an AI
         model (<span data-meta="labels_model"></span>) and published without human review. They can be inaccurate.</li>
     </ul>
@@ -244,7 +247,7 @@
         <a href="https://hdbscan.readthedocs.io/en/latest/how_hdbscan_works.html">hdbscan.readthedocs.io</a></li>
       <li><strong>Consensus clustering.</strong> The topics combine many runs of UMAP and HDBSCAN by evidence
         accumulation: Fred, A. L. N. and Jain, A. K. (2005). Combining multiple clusterings using evidence
-        accumulation. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 27(6), 835–850.
+        accumulation. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em> 27(6), 835-850.
         <a href="https://doi.org/10.1109/TPAMI.2005.113">doi.org/10.1109/TPAMI.2005.113</a></li>
       <li><strong>spaCy</strong>, which recognises place names in the abstracts.
         <a href="https://spacy.io">spacy.io</a></li>
@@ -286,7 +289,7 @@
 <footer class="site">
   <div class="wrap">
     <p id="footer"></p>
-    <p>Made by Henrique Back · <a href="#about">About and contact</a></p>
+    <p>Made by Henrique Back. <a href="#about">About and contact</a></p>
   </div>
 </footer>
 <script src="app.js"></script>

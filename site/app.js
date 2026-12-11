@@ -13,7 +13,19 @@ let exploreReady = false;
 
 // ---------------------------------------------------------------------------------------------- helpers
 const $ = (id) => document.getElementById(id);
-const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+/* Colour tokens are OKLCH and switch with light-dark(), which ECharts cannot parse: a token is resolved on a hidden
+   element and read back through a one-pixel canvas as rgb(). */
+const probe = document.createElement('span');
+const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const css = (name) => {
+  if (!probe.isConnected) { probe.hidden = true; document.body.append(probe); }
+  probe.style.color = `var(${name})`;
+  pixel.fillStyle = getComputedStyle(probe).color;
+  pixel.fillRect(0, 0, 1, 1);
+  const [r, g, b] = pixel.getImageData(0, 0, 1, 1).data;
+  return `rgb(${r},${g},${b})`;
+};
 const fmt = (n) => (n == null ? '–' : Number(n).toLocaleString('en'));
 const pct = (x, digits = 0) => (x == null || !isFinite(x) ? '–' : `${(100 * x).toFixed(digits)}%`);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -117,7 +129,7 @@ function renderHeader() {
   const values = { n_papers: fmt(m.n_papers), encoder: m.quality.encoder, labels_model: m.labels_model,
     outlier_share: pct(m.outlier_share), no_basin_share: pct(1 - located), search_model: m.search_model };
   document.querySelectorAll('[data-meta]').forEach((e) => { e.textContent = values[e.dataset.meta] ?? ''; });
-  $('footer').innerHTML = `Data updated ${esc(m.updated)} · topics version ${esc(m.version)} · paper data from Scopus.
+  $('footer').innerHTML = `Data updated ${esc(m.updated)}. Topics version ${esc(m.version)}. Paper data from Scopus.
     Topic names and the newsletter are AI-generated.`;
 }
 
@@ -133,16 +145,16 @@ async function renderWeek() {
   const wanted = (location.hash.match(/^#week\/(\d{4}-\d{2}-\d{2})$/) || [])[1];
   const date = issues.some((i) => i.date === wanted) ? wanted : issues[0].date;
   $('archive').innerHTML = issues.map((i) => `<li><button class="linkish" data-issue="${i.date}">${esc(i.date)}</button>
-      <div class="secondary" style="font-size:.85rem">${esc(i.title)} · ${fmt(i.n_papers)} papers</div></li>`).join('');
+      <div class="archive-title">${esc(i.title)}</div><div class="archive-n">${fmt(i.n_papers)} papers</div></li>`).join('');
   $('archive').querySelectorAll('[data-issue]').forEach((b) => b.addEventListener('click', () => { location.hash = `#week/${b.dataset.issue}`; }));
   const issue = await getJSON(`data/newsletter/${date}.json`);
   const sections = issue.sections.map((s) => `<h3>${esc(s.heading)}</h3>
-      <div class="topic-tag">Broad topic: <button class="linkish" data-topic="${s.topic}">${esc(s.label)}</button> · ${fmt(s.n_papers)} papers</div>
+      <div class="topic-tag">Broad topic: <a href="#explore/coarse/${s.topic}" data-topic="${s.topic}">${esc(s.label)}</a>, ${fmt(s.n_papers)} papers</div>
       ${markdown(s.text)}`).join('');
   const also = issue.also && issue.also.trim() ? `<h3>Also this week</h3><div class="topic-tag">${fmt(issue.n_also)} papers in other topics</div>${markdown(issue.also)}` : '';
   $('issue').innerHTML = `<article class="issue">
-      <div class="secondary">Week of ${esc(issue.date)} · ${fmt(issue.n_papers)} new papers</div>
-      <h2>${esc(issue.title)}</h2>${markdown(issue.overview)}${sections}${also}</article>`;
+      <h2>${esc(issue.title)}</h2>
+      <p class="issue-meta"><time datetime="${esc(issue.date)}">Week of ${esc(issue.date)}</time>, ${fmt(issue.n_papers)} new papers</p>${markdown(issue.overview)}${sections}${also}</article>`;
   $('issue').querySelectorAll('[data-topic]').forEach((b) => b.addEventListener('click', () => {
     state.sunRoot = null;
     location.hash = `#explore/coarse/${b.dataset.topic}`;
@@ -262,7 +274,7 @@ function renderSearch() {
     const broad = r.level === 'coarse' ? null : label('coarse', ancestor(r.level, r.id, 'coarse'));
     return `<li role="option" id="search-option-${i}" data-i="${i}" aria-selected="${i === search.active}">
       <div class="name">${esc(t.label)}</div>
-      <div class="meta">${LEVEL_NAMES[r.level]} topic · ${fmt(t.n)} papers${broad && broad !== t.label ? ` · in ${esc(broad)}` : ''}</div>
+      <div class="meta">${LEVEL_NAMES[r.level]} topic, ${fmt(t.n)} papers${broad && broad !== t.label ? `, in ${esc(broad)}` : ''}</div>
       <div class="desc">${esc(t.description)}</div></li>`;
   }).join('');
   if (search.active >= 0) {
@@ -325,23 +337,24 @@ function setupSearch() {
 
 // ---------------------------------------------------------------------------------------------- explore: charts
 function chart(id) {
-  if (!charts[id]) charts[id] = echarts.init($(id), null, { renderer: 'canvas' });
+  if (!charts[id]) charts[id] = echarts.init($(id), { textStyle: { fontFamily: cssVar('--font-display') } }, { renderer: 'canvas' });
   return charts[id];
 }
 
-function baseText() { return { color: css('--ink-2'), fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', fontSize: 12 }; }
+function baseText() { return { color: css('--color-muted'), fontFamily: cssVar('--font-display'), fontSize: 12 }; }
 function tooltip(extra) {
-  return { backgroundColor: css('--surface'), borderColor: css('--border'), textStyle: { color: css('--ink'), fontSize: 12 },
-    extraCssText: 'max-width:320px;white-space:normal;box-shadow:0 2px 8px rgba(0,0,0,.12);', confine: true, ...extra };
+  return { backgroundColor: css('--color-sheet'), borderColor: css('--color-rule-2'), borderRadius: 0,
+    textStyle: { color: css('--color-ink'), fontSize: 12, fontFamily: cssVar('--font-display') },
+    extraCssText: 'max-width:320px;white-space:normal;box-shadow:none;', confine: true, ...extra };
 }
 function axisStyle(extra) {
-  return { axisLine: { lineStyle: { color: css('--axis') } }, axisTick: { show: false },
-    axisLabel: { color: css('--ink-2') }, splitLine: { lineStyle: { color: css('--grid') } }, ...extra };
+  return { axisLine: { lineStyle: { color: css('--color-rule') } }, axisTick: { show: false },
+    axisLabel: { color: css('--color-muted') }, splitLine: { lineStyle: { color: css('--color-rule') } }, ...extra };
 }
-/** Colour of a mark of topic `id`: the accent when selected, or when nothing is selected and `alone`. */
+/** Colour of a mark of topic `id`: the accent when selected; ocean blue when nothing is selected and `alone`. */
 function markColor(id, alone = false) {
-  if (state.selected == null) return alone ? css('--accent') : css('--context');
-  return id === state.selected ? css('--accent') : css('--context');
+  if (state.selected == null) return alone ? css('--color-depth-5') : css('--color-context');
+  return id === state.selected ? css('--color-mark') : css('--color-context');
 }
 const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
@@ -349,7 +362,7 @@ const trunc = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
    then fills the centre, with its subtopics (and theirs) as the rings around it. `state.sunRoot` is the topic in the
    centre (`<level>:<id>`), `state.sunTop` the level of the ring it was opened from. */
 function renderSunburst() {
-  const depthColor = [css('--seq-300'), css('--seq-200'), css('--seq-100')];
+  const depthColor = [css('--color-depth-3'), css('--color-depth-2'), css('--color-depth-1')];
   // A selection made elsewhere, outside the opened topic, closes it
   if (state.sunRoot) {
     const [rootLevel, rootId] = state.sunRoot.split(':');
@@ -368,9 +381,9 @@ function renderSunburst() {
     return {
       id: `${level}:${t.id}`, name: t.label, level, topicId: t.id, description: t.description, n: t.n,
       value: kids.length ? undefined : t.n,
-      itemStyle: { color: selected ? css('--accent') : depthColor[LEVELS.indexOf(level)], borderColor: css('--surface'), borderWidth: 1.5,
+      itemStyle: { color: selected ? css('--color-mark') : depthColor[LEVELS.indexOf(level)], borderColor: css('--color-sheet'), borderWidth: 1.5,
         opacity: state.selected == null || ids[level] === t.id || inSelection(level, t.id) ? 1 : 0.75 },
-      label: { color: selected ? '#fff' : css('--ink') },
+      label: { color: selected ? css('--color-accent-ink') : css('--color-ink') },
       children: kids.map((k) => node(sub.level, k, true)),
     };
   };
@@ -414,9 +427,9 @@ function renderSunburst() {
     title: state.sunRoot ? undefined : {
       text: String(topicsAt(state.level).length), subtext: `${LEVEL_NAMES[state.level].toLowerCase()} topics`,
       left: 'center', top: 'middle', itemGap: 2,
-      textStyle: { color: css('--ink'), fontSize: 22, fontWeight: 600 }, subtextStyle: { color: css('--ink-2'), fontSize: 12 },
+      textStyle: { color: css('--color-ink'), fontSize: 22, fontWeight: 600 }, subtextStyle: { color: css('--color-muted'), fontSize: 12 },
     },
-    tooltip: tooltip({ formatter: (p) => p.data && p.data.n ? `<b>${esc(p.data.name)}</b><br>${fmt(p.data.n)} papers · ${LEVEL_NAMES[p.data.level]} topic<br><span style="color:${css('--ink-2')}">${esc(p.data.description)}</span>${p.data.id === state.sunRoot ? `<br><i>Click to go back</i>` : ''}` : '' }),
+    tooltip: tooltip({ formatter: (p) => p.data && p.data.n ? `<b>${esc(p.data.name)}</b><br>${fmt(p.data.n)} papers, ${LEVEL_NAMES[p.data.level].toLowerCase()} topic<br><span style="color:${css('--color-muted')}">${esc(p.data.description)}</span>${p.data.id === state.sunRoot ? `<br><i>Click to go back</i>` : ''}` : '' }),
     series: [{
       type: 'sunburst', data, sort: null, nodeClick: false, radius: ['0%', '97%'], emphasis: { focus: 'ancestor' },
       label: { fontSize: 11, overflow: 'truncate' }, levels,
@@ -454,7 +467,7 @@ function topicStats(id) {
   const n = sum(basins);
   const noBasin = basins[L.basins.indexOf('No basin')] || 0;
   const k = basins.slice(0, -1).reduce((best, v, j) => (v > basins[best] ? j : best), 0);
-  return { n, growth: before ? recent / before - 1 : null, period: `${years[last - 2]}–${years[last]} vs ${years[last - 5]}–${years[last - 3]}`,
+  return { n, growth: before ? recent / before - 1 : null, period: `${years[last - 2]}-${years[last]} vs ${years[last - 5]}-${years[last - 3]}`,
     located: n ? 1 - noBasin / n : null, topBasin: L.basins[k], median: L.median_rate[i], gini: L.gini_topic[i] };
 }
 
@@ -464,7 +477,7 @@ function topicPapers(level, id) {
   if (!lists) return '';
   const item = (i, meta) => {
     const [title, journal, year, url, rate, added] = D.papers.papers[i];
-    const details = [journal, year, meta(rate, added)].filter(Boolean).map(esc).join(' · ');
+    const details = [journal, year, meta(rate, added)].filter(Boolean).map(esc).join(', ');
     return `<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a><div class="meta">${details}</div></li>`;
   };
   const list = (title, ids, meta) => (ids.length ? `<h3>${title}</h3>
@@ -500,9 +513,9 @@ function renderTopicCard() {
         <div class="stat"><div class="value">${s.median == null ? '–' : s.median.toFixed(1)}</div><div class="label">median citations per year</div></div>
       </div>
       <div class="keywords">Characteristic words: ${esc(t.keywords)}</div>
-      ${kids.length > 1 ? `<h3 style="margin-top:12px">Subtopics</h3><div class="chips">${kids.map((k) => `<button class="chip" data-level="${LEVELS[LEVELS.indexOf(level) + 1]}" data-topic="${k.id}">${esc(k.label)}</button>`).join('')}</div>` : ''}
+      ${kids.length > 1 ? `<h3 class="gap-above">Subtopics</h3><div class="chips">${kids.map((k) => `<button class="chip" data-level="${LEVELS[LEVELS.indexOf(level) + 1]}" data-topic="${k.id}">${esc(k.label)}</button>`).join('')}</div>` : ''}
       ${topicPapers(level, state.selected)}
-      <p style="margin-top:12px"><button class="linkish" id="clear-topic">Clear the selection</button></p>`;
+      <p class="gap-above"><button class="linkish" id="clear-topic">Clear the selection</button></p>`;
     $('clear-topic').addEventListener('click', () => { state.sunRoot = null; select(level, null); });
   }
   // The panel scrolls on its own: back to its top when another topic is shown, not on other re-renders
@@ -540,11 +553,11 @@ function renderPaperMap() {
     xAxis: { show: false, scale: true }, yAxis: { show: false, scale: true },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => esc(label(level, p.value[2])) }),
     series: [
-      { type: 'scatter', data: context, symbolSize: 3, progressive: 0, itemStyle: { color: css('--context'), opacity: state.selected == null ? 0.7 : 0.45 }, emphasis: { scale: 2 } },
-      { type: 'scatter', data: chosen, symbolSize: 4, progressive: 0, zlevel: 1, itemStyle: { color: css('--accent'), opacity: 0.9 }, emphasis: { scale: 2 } },
+      { type: 'scatter', data: context, symbolSize: 3, progressive: 0, itemStyle: { color: css('--color-context'), opacity: state.selected == null ? 0.7 : 0.45 }, emphasis: { scale: 2 } },
+      { type: 'scatter', data: chosen, symbolSize: 4, progressive: 0, zlevel: 1, itemStyle: { color: css('--color-mark'), opacity: 0.9 }, emphasis: { scale: 2 } },
       { type: 'scatter', data: labels, symbolSize: 0, silent: true, zlevel: 2,
-        label: { show: true, formatter: (p) => trunc(p.name, 32), color: css('--ink'), fontSize: 11, fontWeight: 600,
-          textBorderColor: css('--surface'), textBorderWidth: 3 },
+        label: { show: true, formatter: (p) => trunc(p.name, 32), color: css('--color-ink'), fontSize: 11, fontWeight: 600,
+          textBorderColor: css('--color-paper'), textBorderWidth: 3 },
         labelLayout: { hideOverlap: true } },
     ],
   }, true);
@@ -563,9 +576,9 @@ function renderOverTime() {
   const series = L.topics.map((id, i) => {
     const on = id === state.selected;
     return { type: 'line', name: label(state.level, id), data: value(L.over_time[i]), symbol: 'none', smooth: false,
-      lineStyle: { width: on ? 2.5 : 1, color: markColor(id) }, itemStyle: { color: markColor(id) }, z: on ? 10 : 2,
+      lineStyle: { width: on ? 2 : 1, color: markColor(id) }, itemStyle: { color: markColor(id) }, z: on ? 10 : 2,
       emphasis: { focus: 'series', lineStyle: { width: 2.5 } },
-      endLabel: { show: on && !narrow, formatter: () => trunc(label(state.level, id), 28), color: css('--ink'), fontWeight: 600 } };
+      endLabel: { show: on && !narrow, formatter: () => trunc(label(state.level, id), 28), color: css('--color-ink'), fontWeight: 600 } };
   });
   const c = chart('over-time');
   c.setOption({
@@ -573,7 +586,7 @@ function renderOverTime() {
     grid: { left: 48, right: state.selected != null && !narrow ? 170 : 16, top: 16, bottom: 28 },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => `<b>${esc(p.seriesName)}</b><br>${p.name}: ${state.timeMode === 'share' ? pct(p.value, 1) : `${fmt(p.value)} papers`}` }),
     xAxis: axisStyle({ type: 'category', data: years, boundaryGap: false, splitLine: { show: false } }),
-    yAxis: axisStyle({ type: 'value', axisLabel: { color: css('--ink-2'), formatter: (v) => (state.timeMode === 'share' ? pct(v) : fmt(v)) } }),
+    yAxis: axisStyle({ type: 'value', axisLabel: { color: css('--color-muted'), formatter: (v) => (state.timeMode === 'share' ? pct(v) : fmt(v)) } }),
     series,
   }, true);
   c.off('click');
@@ -594,13 +607,13 @@ function renderBasinMap() {
     animation: false,
     tooltip: tooltip({ trigger: 'item', formatter: (p) => (p.name === 'Land' || p.value == null || isNaN(p.value) ? '' : `<b>${esc(p.name)}</b><br>${fmt(p.value)} papers`) }),
     visualMap: { type: 'continuous', min: 0, max, seriesIndex: 0, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: 160,
-      text: [fmt(max), '0'], textStyle: { color: css('--ink-2') }, calculable: false,
-      inRange: { color: [css('--seq-100'), css('--seq-300'), css('--seq-500'), css('--seq-700')] } },
+      text: [fmt(max), '0'], textStyle: { color: css('--color-muted') }, calculable: false,
+      inRange: { color: [css('--color-depth-1'), css('--color-depth-3'), css('--color-depth-5'), css('--color-depth-7')] } },
     geo: { map: 'oceans', roam: false, top: 8, bottom: 44, left: 0, right: 0, aspectScale: 1,
-      itemStyle: { areaColor: css('--land'), borderColor: css('--surface'), borderWidth: 0.6 },
-      emphasis: { label: { show: false }, itemStyle: { areaColor: css('--accent') } }, select: { disabled: true },
-      regions: [{ name: 'Land', silent: true, itemStyle: { areaColor: css('--land'), borderColor: css('--land') }, emphasis: { disabled: true } },
-        ...(state.basin ? [{ name: state.basin, itemStyle: { borderColor: css('--ink'), borderWidth: 1.5 } }] : [])] },
+      itemStyle: { areaColor: css('--color-land'), borderColor: css('--color-paper-2'), borderWidth: 0.6 },
+      emphasis: { label: { show: false }, itemStyle: { areaColor: css('--color-mark') } }, select: { disabled: true },
+      regions: [{ name: 'Land', silent: true, itemStyle: { areaColor: css('--color-land'), borderColor: css('--color-land') }, emphasis: { disabled: true } },
+        ...(state.basin ? [{ name: state.basin, itemStyle: { borderColor: css('--color-ink'), borderWidth: 1.5 } }] : [])] },
     series: [{ type: 'map', geoIndex: 0, data }],
   }, true);
   c.off('click');
@@ -620,9 +633,9 @@ function renderBasinTopics() {
     animation: false, textStyle: baseText(),
     grid: { left: 8, right: 24, top: 8, bottom: 24, containLabel: true },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => `<b>${esc(label(state.level, p.data.id))}</b><br>${fmt(p.value)} papers (${pct(p.value / basinTotal)} of the basin's)` }),
-    xAxis: axisStyle({ type: 'value' }),
-    yAxis: axisStyle({ type: 'category', data: rows.map((r) => trunc(label(state.level, r.id), 34)), splitLine: { show: false }, axisLabel: { color: css('--ink-2') } }),
-    series: [{ type: 'bar', barMaxWidth: 16, data: rows.map((r) => ({ value: r.n, id: r.id, itemStyle: { color: markColor(r.id, true), borderRadius: [0, 4, 4, 0] } })) }],
+    xAxis: axisStyle({ type: 'value', splitNumber: 3, axisLabel: { color: css('--color-muted'), hideOverlap: true } }),
+    yAxis: axisStyle({ type: 'category', data: rows.map((r) => trunc(label(state.level, r.id), 34)), splitLine: { show: false }, axisLabel: { color: css('--color-muted') } }),
+    series: [{ type: 'bar', barMaxWidth: 16, data: rows.map((r) => ({ value: r.n, id: r.id, itemStyle: { color: markColor(r.id, true), borderRadius: [0, 2, 2, 0] } })) }],
   }, true);
   c.off('click');
   c.on('click', (p) => select(state.level, p.data.id));
@@ -647,12 +660,12 @@ function renderHeatmap() {
     animation: false, textStyle: baseText(),
     grid: { left: 8, right: 16, top: 8, bottom: 8, containLabel: true },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => `<b>${esc(label(state.level, topics[p.value[1]]))}</b><br>${esc(L.basins[p.value[0]])}: ${fmt(p.value[3])} papers (${pct(p.value[3] / p.value[4])} of the topic's)` }),
-    xAxis: axisStyle({ type: 'category', data: L.basins, position: 'top', splitLine: { show: false }, axisLabel: { color: css('--ink-2'), rotate: 40, interval: 0 } }),
+    xAxis: axisStyle({ type: 'category', data: L.basins, position: 'top', splitLine: { show: false }, axisLabel: { color: css('--color-muted'), rotate: 40, interval: 0 } }),
     yAxis: axisStyle({ type: 'category', data: topics.map((id) => id), splitLine: { show: false },
       axisLabel: { interval: 0, formatter: (id) => (Number(id) === state.selected ? `{sel|${trunc(label(state.level, Number(id)), 40)}}` : trunc(label(state.level, Number(id)), 40)),
-        color: css('--ink-2'), rich: { sel: { color: css('--accent-ink'), fontWeight: 700 } } } }),
-    visualMap: { show: false, min: 0, max: maxLog, dimension: 2, inRange: { color: [css('--surface'), css('--seq-200'), css('--seq-400'), css('--seq-600'), css('--seq-700')] } },
-    series: [{ type: 'heatmap', data, itemStyle: { borderColor: css('--surface'), borderWidth: 1 } }],
+        color: css('--color-muted'), rich: { sel: { color: css('--color-ink'), fontWeight: 600 } } } }),
+    visualMap: { show: false, min: 0, max: maxLog, dimension: 2, inRange: { color: [css('--color-sheet'), css('--color-depth-2'), css('--color-depth-4'), css('--color-depth-6'), css('--color-depth-7')] } },
+    series: [{ type: 'heatmap', data, itemStyle: { borderColor: css('--color-sheet'), borderWidth: 1 } }],
   }, true);
   c.off('click');
   c.on('click', (p) => select(state.level, topics[p.value[1]]));
@@ -669,9 +682,9 @@ function renderImpact() {
     animation: false, textStyle: baseText(),
     grid: { left: 8, right: 24, top: 8, bottom: 24, containLabel: true },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => `<b>${esc(label(state.level, p.data.id))}</b><br>Median ${p.value.toFixed(2)} citations per year (${fmt(p.data.n)} papers)` }),
-    xAxis: axisStyle({ type: 'value', name: 'citations per year', nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: css('--ink-2') } }),
-    yAxis: axisStyle({ type: 'category', data: rows.map((r) => trunc(label(state.level, r.id), 34)), splitLine: { show: false }, axisLabel: { color: css('--ink-2'), interval: 0 } }),
-    series: [{ type: 'bar', barMaxWidth: 14, data: rows.map((r) => ({ value: r.v, id: r.id, n: r.n, itemStyle: { color: markColor(r.id, true), borderRadius: [0, 4, 4, 0] } })) }],
+    xAxis: axisStyle({ type: 'value', name: 'citations per year', nameLocation: 'middle', nameGap: 24, nameTextStyle: { color: css('--color-muted') } }),
+    yAxis: axisStyle({ type: 'category', data: rows.map((r) => trunc(label(state.level, r.id), 34)), splitLine: { show: false }, axisLabel: { color: css('--color-muted'), interval: 0 } }),
+    series: [{ type: 'bar', barMaxWidth: 14, data: rows.map((r) => ({ value: r.v, id: r.id, n: r.n, itemStyle: { color: markColor(r.id, true), borderRadius: [0, 2, 2, 0] } })) }],
   }, true);
   c.off('click');
   c.on('click', (p) => select(state.level, p.data.id));
@@ -683,19 +696,19 @@ function renderLorenz() {
   const series = L.topics.map((id, i) => ({ id, curve: L.lorenz[i] })).filter((r) => r.curve).map((r) => {
     const on = r.id === state.selected;
     return { type: 'line', name: label(state.level, r.id), topicId: r.id, data: r.curve.map((y, j) => [xs[j], y]), symbol: 'none',
-      lineStyle: { width: on ? 2.5 : 1, color: markColor(r.id) }, z: on ? 10 : 2, emphasis: { focus: 'series' } };
+      lineStyle: { width: on ? 2 : 1, color: markColor(r.id) }, z: on ? 10 : 2, emphasis: { focus: 'series' } };
   });
   series.push({ type: 'line', name: 'Perfect equality', data: [[0, 0], [1, 1]], symbol: 'none', silent: true,
-    lineStyle: { width: 1, color: css('--axis') },
-    endLabel: { show: true, formatter: 'equality', color: css('--ink-2'), fontSize: 11 } });
+    lineStyle: { width: 1, color: css('--color-muted') },
+    endLabel: { show: true, formatter: 'equality', color: css('--color-muted'), fontSize: 11 } });
   const c = chart('lorenz');
   c.setOption({
     animation: false, textStyle: baseText(),
     grid: { left: 48, right: 56, top: 16, bottom: 44 },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => `<b>${esc(p.seriesName)}</b><br>The least-cited ${pct(p.value[0])} of papers get ${pct(p.value[1])} of the citations` }),
     xAxis: axisStyle({ type: 'value', min: 0, max: 1, name: 'share of papers, least cited first', nameLocation: 'middle', nameGap: 28,
-      nameTextStyle: { color: css('--ink-2') }, axisLabel: { color: css('--ink-2'), formatter: (v) => pct(v) } }),
-    yAxis: axisStyle({ type: 'value', min: 0, max: 1, axisLabel: { color: css('--ink-2'), formatter: (v) => pct(v) } }),
+      nameTextStyle: { color: css('--color-muted') }, axisLabel: { color: css('--color-muted'), formatter: (v) => pct(v) } }),
+    yAxis: axisStyle({ type: 'value', min: 0, max: 1, axisLabel: { color: css('--color-muted'), formatter: (v) => pct(v) } }),
     series,
   }, true);
   c.off('click');
@@ -714,7 +727,7 @@ function renderGini() {
   const series = ids.map((id) => {
     const on = id === state.selected;
     return { type: 'line', name: label(state.level, id), topicId: id, data: byTopic.get(id), symbol: 'circle', symbolSize: on ? 6 : 3, connectNulls: false,
-      lineStyle: { width: on ? 2.5 : 1, color: markColor(id) }, itemStyle: { color: markColor(id) }, z: on ? 10 : 2, emphasis: { focus: 'series' } };
+      lineStyle: { width: on ? 2 : 1, color: markColor(id) }, itemStyle: { color: markColor(id) }, z: on ? 10 : 2, emphasis: { focus: 'series' } };
   });
   const c = chart('gini');
   const note = state.selected != null && !byTopic.has(state.selected)
@@ -722,9 +735,9 @@ function renderGini() {
   c.setOption({
     animation: false, textStyle: baseText(),
     grid: { left: 48, right: 16, top: 28, bottom: 28 },
-    title: { text: note, left: 'center', top: 0, textStyle: { fontSize: 12, fontWeight: 'normal', color: css('--ink-2') } },
+    title: { text: note, left: 'center', top: 0, textStyle: { fontSize: 12, fontWeight: 'normal', color: css('--color-muted') } },
     tooltip: tooltip({ trigger: 'item', formatter: (p) => `<b>${esc(p.seriesName)}</b><br>${p.value[0]}: Gini ${p.value[1].toFixed(2)} (${fmt(p.value[2])} papers)` }),
-    xAxis: axisStyle({ type: 'value', min: 'dataMin', max: 'dataMax', minInterval: 1, splitLine: { show: false }, axisLabel: { color: css('--ink-2'), formatter: (v) => String(v) } }),
+    xAxis: axisStyle({ type: 'value', min: 'dataMin', max: 'dataMax', minInterval: 1, splitLine: { show: false }, axisLabel: { color: css('--color-muted'), formatter: (v) => String(v) } }),
     yAxis: axisStyle({ type: 'value', min: 0, max: 1 }),
     series,
   }, true);
@@ -741,7 +754,7 @@ function renderTable() {
         <td class="num">${fmt(r.n)}</td><td class="num">${r.growth == null ? '–' : `${r.growth >= 0 ? '+' : ''}${pct(r.growth)}`}</td>
         <td class="num">${pct(r.located)}</td><td class="num">${r.median == null ? '–' : r.median.toFixed(2)}</td>
         <td class="num">${r.gini == null ? '–' : r.gini.toFixed(2)}</td></tr>`).join('')}</tbody></table>
-      <p class="secondary" style="font-size:.8rem">* Papers published in ${rows.length ? rows[0].period : ''}. ${fmt(D.taxonomy.outliers)} papers fit no topic and are not listed.</p>`;
+      <p class="note">* Papers published in ${rows.length ? rows[0].period : ''}. ${fmt(D.taxonomy.outliers)} papers fit no topic and are not listed.</p>`;
   $('topic-table').querySelectorAll('button[data-topic]').forEach((b) => b.addEventListener('click', () => {
     select(state.level, Number(b.dataset.topic));
     $('topic-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -785,12 +798,12 @@ function renderMethods() {
       <tr><td>Expected share of new papers that fit no topic</td><td class="num">${pct(fit.expected_unmatched, 1)}</td></tr>
       ${lastRun ? `<tr><td>New papers that fit no topic since this version (last update)</td><td class="num">${pct(lastRun.pool_share, 1)}</td></tr>` : ''}
     </tbody></table>
-    ${m.rebaseline_due ? `<p class="notice" style="margin-top:12px">Many recent papers no longer fit the current topics: a rebuild of the topics is due and will start a new version.</p>` : ''}`;
+    ${m.rebaseline_due ? `<p class="notice">Many recent papers no longer fit the current topics: a rebuild of the topics is due and will start a new version.</p>` : ''}`;
   const cw = m.crosswalk;
   $('versions').innerHTML = `<table><thead><tr><th>Version</th><th>Date</th><th class="num">Topics</th><th class="num">Papers</th></tr></thead><tbody>
       ${m.versions.map((v) => `<tr><td>${esc(v.version)}${v.version === m.version ? ' (current)' : ''}</td><td>${esc(v.date)}</td><td class="num">${fmt(v.n_topics)}</td><td class="num">${fmt(v.n_papers)}</td></tr>`).join('')}
     </tbody></table>
-    ${cw && cw.previous ? `<p class="secondary" style="font-size:.9rem">Of the ${cw.new_topics} detailed topics of ${esc(m.version)}, ${cw.matched} correspond to one of the ${cw.old_topics} topics of ${esc(cw.previous)} (they share at least 10% of their papers); the others split, merged or are new.</p>` : ''}`;
+    ${cw && cw.previous ? `<p class="note">Of the ${cw.new_topics} detailed topics of ${esc(m.version)}, ${cw.matched} correspond to one of the ${cw.old_topics} topics of ${esc(cw.previous)} (they share at least 10% of their papers); the others split, merged or are new.</p>` : ''}`;
 }
 
 // ---------------------------------------------------------------------------------------------- tabs, theme
@@ -843,6 +856,7 @@ async function main() {
   let timer;
   window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => Object.values(charts).forEach((c) => c.resize()), 150); });
   showTab();
+  document.fonts.ready.then(() => renderExplore());
 }
 
 main();

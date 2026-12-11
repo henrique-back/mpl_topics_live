@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Ocean palette: chart-white paper by day, night-sea navy by dark (light-dark() follows color-scheme, which the
+     theme button sets through data-theme); magenta, the colour sea charts print lights and hazards in, is the one signal */
+  --color-paper: light-dark(oklch(97% 0.005 230), oklch(17% 0.030 250));
+  --color-paper-2: light-dark(oklch(94% 0.009 230), oklch(20% 0.030 250));
+  --color-paper-3: light-dark(oklch(90% 0.011 230), oklch(23% 0.030 250));
+  --color-sheet: light-dark(oklch(99.4% 0.003 230), oklch(22% 0.032 250));
+  --color-ink: light-dark(oklch(22% 0.035 250), oklch(94% 0.012 240));
+  --color-ink-2: light-dark(oklch(30% 0.030 250), oklch(86% 0.015 240));
+  --color-muted: light-dark(oklch(45% 0.020 245), oklch(73% 0.020 240));
+  --color-rule: light-dark(oklch(87% 0.012 235), oklch(32% 0.030 248));
+  --color-rule-2: light-dark(oklch(35% 0.030 250), oklch(70% 0.020 240));
+  --color-accent: light-dark(oklch(50% 0.190 350), oklch(52% 0.160 350));
+  --color-accent-2: light-dark(oklch(43% 0.170 350), oklch(58% 0.150 350));
+  --color-accent-ink: light-dark(oklch(98% 0.005 350), oklch(98% 0.005 350));
+  --color-focus: light-dark(oklch(50% 0.200 350), oklch(72% 0.150 350));
+  /* The one ink band: the menu bar, deep-sea navy in both modes */
+  --color-band: light-dark(oklch(26% 0.055 250), oklch(12% 0.030 250));
+  --color-band-ink: oklch(94% 0.012 240);
+  --color-band-muted: oklch(78% 0.022 240);
+  /* Charts: the highlighted topic, the grey-blue context, chart-buff land, and a bathymetric ramp (shallow to deep by
+     day; by night more papers glow lighter) */
+  --color-mark: light-dark(oklch(50% 0.190 350), oklch(70% 0.160 350));
+  --color-context: light-dark(oklch(74% 0.012 240), oklch(45% 0.028 245));
+  --color-land: light-dark(oklch(88% 0.040 85), oklch(29% 0.012 80));
+  --color-depth-1: light-dark(oklch(93% 0.035 225), oklch(27% 0.050 252));
+  --color-depth-2: light-dark(oklch(84% 0.060 230), oklch(35% 0.070 250));
+  --color-depth-3: light-dark(oklch(73% 0.085 236), oklch(44% 0.085 246));
+  --color-depth-4: light-dark(oklch(62% 0.100 242), oklch(54% 0.095 242));
+  --color-depth-5: light-dark(oklch(51% 0.100 248), oklch(64% 0.090 238));
+  --color-depth-6: light-dark(oklch(41% 0.090 252), oklch(75% 0.075 234));
+  --color-depth-7: light-dark(oklch(31% 0.075 258), oklch(86% 0.050 230));
+  --text-prose: 1.125rem;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Newsreader", ui-serif, Georgia, serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
+  --radius-card: 0; --radius-pill: 2px; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
+  --tracking-display: -0.02em; --display-weight: 600;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
