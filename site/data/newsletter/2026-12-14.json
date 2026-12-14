@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-14",
+ "title": "Plastic in deep seabeds, marine mammal brains and fish farms",
+ "n_papers": 64,
+ "overview": "Over the last 12 weeks the review added 317 papers in six weekly updates: 141 in November and 176 in December's first three updates. This week brought 64. Rivers and reservoirs were the largest topic (12% of papers). Next came waste policy and public action, and detecting debris with satellites and drones (10% each), followed by plastic breakdown, removal and recycling (9%). Satellite and drone studies are much more common now than in the literature as a whole (10% against 4%), partly because a batch of conference papers arrived in December. Studies of toxic effects on marine organisms are less common than usual (5% against 8%). The record covers only two months, so these differences may be temporary and cannot yet be called trends. Only about half the papers (161 of 317) name a place. China and India are named most often, followed by Brazil and Indonesia, and Asian and Atlantic settings are prominent. Marine Pollution Bulletin published the most papers over the period, ahead of Environmental Pollution and Environmental Science and Technology. This week was unusual: 20 of the 64 papers are chapters from two new edited books on microplastics and plastic pollution in water. As a result, reviews and general overviews make up a larger share than usual, and Marine Pollution Bulletin contributed none.",
+ "sections": [
+  {
+   "topic": 2,
+   "label": "Microplastics in coastal and open seas",
+   "heading": "From a tropical estuary to the abyss",
+   "text": "Three field surveys found microplastics wherever they looked. In the Western Pacific, at depths of 4,500 to 6,000 metres, [particles were as common 10–20 cm below the seabed as at its surface](https://doi.org/10.1016/j.gr.2026.10.024). This suggests that surface-only surveys undercount, and the main plastic types point to ship coatings as a possible source. First baseline studies on Pakistan's coast and in a Philippine estuary found mostly fibres. In Pakistan, the differences between sites were not statistically significant.",
+   "n_papers": 3
+  },
+  {
+   "topic": 13,
+   "label": "Plastic harm to seabirds, turtles and mammals",
+   "heading": "Birds, nests and seals",
+   "text": "A comparison of 101 bird species found that [microplastic loads were linked to habitat and wing length, not to position in the food chain](https://doi.org/10.1016/j.envpol.2026.129718). Relative to body size, small insect-eating forest birds carried the most. Human-made debris was found in all 50 gull nests examined on a protected Black Sea island. Inca terns in Peru were seen catching floating plastic, a single opportunistic observation. A review on seals concludes that entanglement remains the leading cause of serious harm.",
+   "n_papers": 5
+  },
+  {
+   "topic": 1,
+   "label": "Microplastics eaten by marine fish",
+   "heading": "Seafood, marine mammals and fish farming",
+   "text": "In Japan, [polystyrene micro- and nanoplastics were detected in all 29 marine mammal species tested](https://doi.org/10.1016/j.envpol.2026.129586). Median levels were highest in the brain, although particle sizes could not be measured. In a Brazilian mangrove, sediment-feeding shrimp held more particles than filter-feeding clams. Mexican shrimp were estimated to add little to human intake compared with drinking water. Farming itself leaks plastic: [Norway's salmon industry loses about 2,700 tonnes a year to the sea](https://doi.org/10.1021/acs.est.6c09109), and a Croatian shellfish bay yielded 651 kg of mostly farming gear.",
+   "n_papers": 5
+  },
+  {
+   "topic": 4,
+   "label": "Plastic waste policy and public action",
+   "heading": "Treaties, circular economy and old masks",
+   "text": "Most of this week's policy papers are book chapters. They argue for action early in plastic's life cycle, such as reduction targets, reuse and redesign, under the planned Global Plastics Treaty, along with attention to environmental justice. One chapter notes that the law still lacks a shared definition of microplastic, and another finds that economic studies of harm to fish markets remain scarce. In a laboratory test, discarded face masks aged faster floating on seawater than in air.",
+   "n_papers": 8
+  },
+  {
+   "topic": 8,
+   "label": "Pollutants carried by microplastics",
+   "heading": "Real-world aging differs from the laboratory",
+   "text": "Pieces of a PVC coastal defence wrecked by a storm on the Baltic shore were sampled from 2018 to 2025. They [aged differently from what laboratory tests predict](https://doi.org/10.1016/j.jhazmat.2026.144463), shedding microplastics and additives such as lead and zinc stabilisers. A review of particle-size data concludes that the apparent shortage of the tiniest particles is largely a detection problem. Another review warns that chemical substitutes for bisphenol A are not necessarily safer.",
+   "n_papers": 4
+  },
+  {
+   "topic": 9,
+   "label": "Detecting debris with satellites and drones",
+   "heading": "Software for spotting debris",
+   "text": "This week's three papers are engineering proposals: a decision system that combines satellite, ship-tracking and buoy data; a deep-learning detector for underwater drones in inland waters; and a camera system paired with a language model. Their reported gains, such as cutting detection delays from 26 to about 11 hours or reaching 98% accuracy, come from simulations or the authors' own datasets, not from independent field trials.",
+   "n_papers": 3
+  },
+  {
+   "topic": 17,
+   "label": "Freshwater animals and food chain transfer",
+   "heading": "Seabed life and plastic-polluted sediments",
+   "text": "On the Norwegian shelf, [sediments with ten times more microplastic had about 37% fewer bottom-dwelling animals](https://doi.org/10.1021/acsomega.6c06742). The authors could not tell which causes which. In New Zealand, plastic netting buried in a sandflat changed how the sediment responded to a storm. Freshwater results were mixed: fish in India's Sutlej River held particles mostly in the gut and gills, while invertebrates in a Brazilian floodplain seemed largely unaffected.",
+   "n_papers": 4
+  },
+  {
+   "topic": 6,
+   "label": "Plastic breakdown, removal and recycling",
+   "heading": "Microbes, magnets and new materials",
+   "text": "Several chapters review plastic-eating bacteria, fungi and enzymes and the fate of biodegradable plastics. They stress that falling apart into pieces is not the same as true breakdown into harmless substances, and that degradation in nature is slow. In a laboratory test, a magnetic fluid removed 92% of polyethylene particles from artificial seawater but only 72% from real Tunisian seawater. Other papers turn textile waste and food waste into new materials.",
+   "n_papers": 8
+  },
+  {
+   "topic": 0,
+   "label": "Microplastics in rivers and reservoirs",
+   "heading": "Rivers as carriers to farms and seas",
+   "text": "A first survey of three irrigation rivers in Tamil Nadu, India, found microplastics in every sample. About 70% were fibres, and the authors point to irrigation as a route into farmland. Flood experiments suggest that stronger flows can release about half of the particles held in riverbank sediment, though the authors present these figures as illustrative. The other papers are reviews, along with a monitoring model tested only in simulations.",
+   "n_papers": 6
+  },
+  {
+   "topic": 7,
+   "label": "Microbes living on plastic debris",
+   "heading": "Plastic as a shelter for resistant bacteria",
+   "text": "In livestock and poultry farming environments, [microplastics carried more antibiotic resistance genes than the surrounding water or sediment](https://doi.org/10.1016/j.ecoenv.2026.121057). These included high-risk genes and potential disease-causing bacteria. A mathematical epidemic model suggests that plastic-borne spread could lengthen outbreaks, but it is purely theoretical. A book chapter weighs these risks against the possible use of plastic-dwelling microbes in water treatment.",
+   "n_papers": 3
+  },
+  {
+   "topic": 10,
+   "label": "Overviews and human health risks",
+   "heading": "Reviews agree on gaps",
+   "text": "Five review chapters cover microplastics in water, food and living organisms. They agree that most particles come from land and travel via rivers, and that plastics carry chemicals and microbes. They also agree that effects on human health remain poorly understood and that varied sampling methods make studies hard to compare. These chapters present no new data.",
+   "n_papers": 5
+  },
+  {
+   "topic": 5,
+   "label": "Methods to detect and identify microplastics",
+   "heading": "Toward faster, standardised measurement",
+   "text": "Three book chapters review how microplastics are sampled and identified. They call for harmonised protocols and routine contamination controls, and they discuss portable sensors and artificial intelligence for automatic counting and identification in the field. The authors acknowledge unresolved problems with sensitivity, interference from natural particles and cost.",
+   "n_papers": 3
+  }
+ ],
+ "also": "The remaining papers range widely. A review of 37 studies finds that urban and irrigation canals carry microplastics to rivers and farmland, but data from South America, Africa and Central Asia are lacking. Urban soils in Jashore, Bangladesh, held most of their microplastics in the top 40 cm. In a 60-day laboratory experiment, [polystyrene microplastics increased the build-up and gill and gut damage caused by an algal toxin in zebrafish](https://doi.org/10.1007/s10646-026-03215-4). Other papers call for protecting land hermit crabs, which can get trapped in bottles; review tourism as a source of microplastics; and compare UK seawalls as heat refuges for coastal wildlife.",
+ "n_also": 7,
+ "cited": [
+  {
+   "doi": "10.1007/s10646-026-03215-4",
+   "title": "Polystyrene microplastics exacerbate microcystin-LR-induced toxicity in the gill and intestine of adult zebrafish: insights from histopathological injuries and oxidative stress"
+  },
+  {
+   "doi": "10.1016/j.ecoenv.2026.121057",
+   "title": "Microplastics facilitate the enrichment of high-risk antibiotic resistance genes and pathogens in farming environments as mobile niches"
+  },
+  {
+   "doi": "10.1016/j.envpol.2026.129586",
+   "title": "Quantification of Polystyrene Micro- and Nanoplastics in Tissues of Marine Mammals via Pyrolysis–GC/MS"
+  },
+  {
+   "doi": "10.1016/j.envpol.2026.129718",
+   "title": "Microplastic Load in Birds Shaped by Habitat and Wing Morphology, Not Trophic Position"
+  },
+  {
+   "doi": "10.1016/j.gr.2026.10.024",
+   "title": "Deep-sea sediment microplastics in the Western Pacific: Vertical distribution, potential maritime sources, and polymer-specific aging"
+  },
+  {
+   "doi": "10.1016/j.jhazmat.2026.144463",
+   "title": "Aging of polyvinyl chloride protective constructions at the Baltic sea shore environment"
+  },
+  {
+   "doi": "10.1021/acs.est.6c09109",
+   "title": "Plastic Flows and Footprints in Norway’s Sea-Based Aquaculture Sector: A Material Flow Perspective"
+  },
+  {
+   "doi": "10.1021/acsomega.6c06742",
+   "title": "Vertical and Spatial Patterns of Microplastics in Norwegian Sea Shelf Sediments May Influence and Be Influenced by Infaunal Benthic Species Richness and Polychaeta Subcommunity Structure"
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "taxonomy": "v2.0"
+}
