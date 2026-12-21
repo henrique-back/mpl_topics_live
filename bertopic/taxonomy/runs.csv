@@ -5,3 +5,4 @@ date,version,n_new,n_unmatched,n_predicted,pool_share,expected_unmatched,rebasel
 2026-12-02,v2.0,61,1,202,0.0495,0.0487,False
 2026-12-07,v2.0,51,2,253,0.0474,0.0487,False
 2026-12-14,v2.0,64,1,317,0.041,0.0487,False
+2026-12-21,v2.0,84,2,401,0.0374,0.0487,False

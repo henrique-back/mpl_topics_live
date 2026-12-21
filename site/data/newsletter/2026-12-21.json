@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-21",
+ "title": "Tiny particles, deep-sea flows and the limits of counting by eye",
+ "n_papers": 84,
+ "overview": "This week brought 84 new papers, well above the usual 50 or so. That makes 401 papers over the past 12 weeks, across seven weekly updates. Only two months are covered so far: 141 papers in three November updates and 260 in four December updates. That is too short a record to show real trends. Over these weeks, four topics each made up about a tenth of all papers: microplastics in rivers and reservoirs; plastic waste policy and public action; plastic breakdown, removal and recycling; and spotting debris with satellites, drones and cameras. Compared with the literature as a whole, remote detection (10% here, about 4% overall) and breakdown and recycling come up more often. Toxic effects on marine organisms, and harm to seabirds, turtles and marine mammals, come up less often. With so few papers, these gaps may partly reflect chance or a few large batches. Only about half the papers (214 of 401) name a place. China, Indonesia and India are named most often, followed by the Mediterranean, and this week Indonesia and the Mediterranean led. Marine Pollution Bulletin publishes by far the most papers, ahead of Environmental Pollution. December's total was raised by chapters from two edited books. This week's was raised by six conference papers in IOP Conference Series: Earth and Environmental Science and four papers in the Journal of Ichthyology.",
+ "sections": [
+  {
+   "topic": 1,
+   "label": "Microplastics eaten by marine fish",
+   "heading": "Fibres in shellfish, fish larvae and farmed catfish",
+   "text": "Five field studies looked at edible shellfish in Bangladesh, fish in Russian lakes and reservoirs, the Sea of Azov and the Black Sea, and catfish farms in Indonesia. Fibres were the most common particles almost everywhere. In mussels and oysters, the authors estimated that people [eat only about 16 particles a year from shellfish](https://doi.org/10.1016/j.foodcont.2026.112860), but they say this figure is uncertain and may be too low. The Black Sea study is the first record of microplastics in fish larvae there. The Sea of Azov study suggests particles pass from seabed mud to shellfish and then to bottom-feeding fish.",
+   "n_papers": 5
+  },
+  {
+   "topic": 10,
+   "label": "Overviews and human health risks",
+   "heading": "Salt, seafood and doubts about measuring plastic in people",
+   "text": "Estimates of how much plastic people eat vary widely. One study estimated that solar salt from India's Zuari estuary alone could supply 1,500 to 4,760 particles a year. A study in Macao found few particles in food, and some of those matched contamination from the laboratory itself. A review of 94 studies that measure plastic by weight found concentrations falling from wastewater to rivers to seawater. It also warns that one common heat-based method can [falsely detect polyethylene in up to 45% of cases in human placental blood](https://doi.org/10.1016/j.eti.2026.105347). A study linking PET plastic to kidney disease relied only on computer predictions.",
+   "n_papers": 6
+  },
+  {
+   "topic": 6,
+   "label": "Plastic breakdown, removal and recycling",
+   "heading": "Dyed cotton fibres last longer than expected",
+   "text": "Several of the 11 papers deal with plastic only in passing, such as plant-fibre composites or uses for discarded shells. The most notable laboratory result is that [dyes and finishes slow the breakdown of cotton microfibres](https://doi.org/10.1016/j.chemosphere.2026.145164). Untreated and indigo-dyed denim broke down about three times faster than fibres coloured with some reactive dyes. Fungi from an Indian coast and from mangroves removed 18% to 33% of polyethylene weight within weeks, but only in flasks. A simple household filter caught over 95% of test particles.",
+   "n_papers": 11
+  },
+  {
+   "topic": 21,
+   "label": "Urban sources: runoff, air and wastewater",
+   "heading": "Plastic falling from the air and collected in rainwater",
+   "text": "A year of monitoring at a Chinese estuary near Tianjin found plastic particles settling from the air every day, at roughly 420 to 580 particles per square metre. Deposition peaked in summer, and seasonal monsoon winds shaped where the particles came from. In coastal Jakarta, a small first study found PVC, PET and acrylic plastics in stored rainwater, and plastic additives in both rain and tanks. The authors stress that their sampling was limited. A review of Vietnam's Mekong Delta lists microplastics as one of many pressures on fisheries.",
+   "n_papers": 3
+  },
+  {
+   "topic": 2,
+   "label": "Microplastics in coastal and open seas",
+   "heading": "Most ocean microplastics may be too small for nets",
+   "text": "Two studies suggest standard surveys miss much of the plastic. Along 5,300 nautical miles of the eastern Pacific, [only 2.3% of particles were larger than the mesh of usual nets](https://doi.org/10.1016/j.marpolbul.2026.120673), so the authors conclude abundances are far higher than reported. Off Japan, small particles also dominated. In the Adriatic, sediment traps recorded [among the highest rates of sinking plastic measured globally](https://doi.org/10.1016/j.marpolbul.2026.120600). Remote sites in Antarctica and the Barents Sea also held plastic. In the Philippines, chemical tests confirmed only 17% of particles that looked like plastic under the microscope.",
+   "n_papers": 12
+  },
+  {
+   "topic": 0,
+   "label": "Microplastics in rivers and reservoirs",
+   "heading": "Rain, festivals and cities shape river pollution",
+   "text": "Studies in Brazil, Argentina, India, South Africa, China and Indonesia link river microplastics to runoff and specific events. In a reservoir in Ranchi, India, surface-water levels rose about tenfold after a religious festival, mostly near sites where ritual objects are placed in the water. In Brazil's semi-arid streams, chemical tests confirmed only 4% of the particles counted by eye in the dry season, against 35% in the rainy season. A laboratory test found that bubble curtains held back floating plastics but let small, heavy particles pass.",
+   "n_papers": 8
+  },
+  {
+   "topic": 11,
+   "label": "Litter on beaches and in mangroves",
+   "heading": "Long-term beach records reveal slow changes",
+   "text": "On Iriomote Island in Japan, 15 years of volunteer surveys showed that [plastic debris fell by about 8% a year in summer](https://doi.org/10.1016/j.marpolbul.2026.120609). Bottles labelled from Taiwan, Japan and Korea became less common, but there was no clear trend for bottles from China, Vietnam or Malaysia. In Panama, Caribbean beaches held 5 to 15 times more small plastic than Pacific beaches. Drone surveys in Wenzhou, China, found about twice as much debris on natural shorelines as on built ones. In Greece, data from 1,104 clean-ups showed that beach use and season best predicted how much litter was found.",
+   "n_papers": 6
+  },
+  {
+   "topic": 5,
+   "label": "Methods to detect and identify microplastics",
+   "heading": "Seeing plastic inside tissues",
+   "text": "Two methods let researchers find particles inside intact tissue instead of dissolving the tissue first. One uses fluorescent stains in the stomachs and guts of seals and porpoises. The other combines fluorescence with Raman scanning, a technique that reads a particle's chemical fingerprint, in the gills of Atlantic cod. The cod study suggests that ordinary microscope counts may miss small particles by a factor of ten or more. Another paper shows that a standard lab heating test overestimates organic matter by 8–12%. An automatic image-recognition tool was only moderately accurate and cannot yet replace laboratory checks.",
+   "n_papers": 5
+  },
+  {
+   "topic": 9,
+   "label": "Detecting debris with satellites and drones",
+   "heading": "Cameras and AI mostly, satellites absent this week",
+   "text": "This week's papers used fixed cameras, buoys and underwater image recognition rather than satellites. Over two years, 28 cameras on Dongshan Island, China, took hourly pictures. Foam and bags made up over 80% of the debris spotted, and the cameras caught short pile-ups that occasional surveys would likely miss. A reusable open-source tracking buoy costing about 325 US dollars was tested in the North Sea and the Azores. Most of the AI detectors were trained on computer-generated or swimming-pool images. A detector for surgical masks failed in natural settings until it was given a small set of local images.",
+   "n_papers": 8
+  },
+  {
+   "topic": 4,
+   "label": "Plastic waste policy and public action",
+   "heading": "Plastic policies that overlap but are poorly enforced",
+   "text": "Several analyses point to gaps between policy on paper and practice. A review of Malaysia's three plastics policies found [unclear definitions and no cap on plastic production](https://doi.org/10.1016/j.marpolbul.2026.120683)—replacing ordinary plastic with single-use bioplastics risks keeping the throwaway habit alive. Laws in Accra and Lagos are weakly enforced and do not target microplastics. In Southern Thailand, reports on a community programme gave no proof that its practices continued after funding ended. In India's Lakshadweep islands, discarded fishing gear, likely from trawlers working outside local waters, entangled five turtles.",
+   "n_papers": 9
+  }
+ ],
+ "also": "Other papers follow plastic into the deep sea and through food webs. In the Congo Canyon off West Africa, [fast underwater sediment flows carry an estimated 120 tonnes of microplastics a year below 2,100 metres](https://doi.org/10.1038/s43247-026-04259-4), mostly dense plastics that do not float. In laboratory tests, corals took in and kept more particles when these came inside their prey. Copepod droppings packed with polyethylene sank more slowly. This matters because these sinking droppings help carry carbon to the deep ocean. In Argentine Patagonia, shearwaters had swallowed the most debris among 94 dead birds examined. Lake Tana in Ethiopia had more microplastics in the wet season. A review describes how living organisms move plastic from land to sea.",
+ "n_also": 11,
+ "cited": [
+  {
+   "doi": "10.1016/j.chemosphere.2026.145164",
+   "title": "Reassessing cellulosic microfibre persistence: effects of pretreatments, dyes and finishes on biodegradation"
+  },
+  {
+   "doi": "10.1016/j.eti.2026.105347",
+   "title": "Micro(nano)plastics mass concentration in environmental media and human tissues: A critical review of occurrence, exposure, and analytical challenges"
+  },
+  {
+   "doi": "10.1016/j.foodcont.2026.112860",
+   "title": "Microplastic contamination and human exposure risk in edible bivalves from coastal Bangladesh"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120600",
+   "title": "Missing plastics in the Mediterranean (Adriatic) sea and their influence on deep‑carbon export"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120609",
+   "title": "Fifteen years of community-based monitoring reveal variability in transboundary marine debris reaching Iriomote Island, a UNESCO World Heritage island"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120673",
+   "title": "Small microplastics dominate surface waters of the eastern Pacific Ocean"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120683",
+   "title": "A decoupling perspective on microplastics across water, marine biota and human-relevant endpoints"
+  },
+  {
+   "doi": "10.1038/s43247-026-04259-4",
+   "title": "Microplastic fluxes transported by multiple turbidity currents through the Congo Canyon to the deep sea"
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "taxonomy": "v2.0"
+}
