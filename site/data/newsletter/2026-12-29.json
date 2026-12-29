@@ -1,0 +1,120 @@
+{
+ "date": "2026-12-29",
+ "title": "Fibres in fish, tides in estuaries and the limits of cleanup",
+ "n_papers": 62,
+ "overview": "Over the last 12 weeks the review added 463 papers in eight weekly updates, 62 of them this week. Four broad topics each made up roughly a tenth of recent papers: microplastics in rivers and reservoirs, plastic waste policy and public action, detecting debris with satellites and drones, and plastic breakdown and recycling. Detection with satellites and drones, and breakdown studies, appear more often than in the literature as a whole. Studies of toxic effects on marine organisms and of harm to seabirds, turtles and mammals appear less often, and this week had none of either. Only about half the papers (255 of 463) name a place. India, China and Indonesia come up most, followed by the Mediterranean. India led this week, partly because eight chapters of one book on microplastics in India were indexed together. The Black Sea and Türkiye were also prominent. Marine Pollution Bulletin publishes by far the most papers, ahead of Environmental Pollution, and edited books sometimes add large batches at once. December brought more papers per update than November, and papers on detecting debris jumped from 10 to 36. But the record covers only two months, and one of them is partial, so it is too early to call any of these shifts a trend.",
+ "sections": [
+  {
+   "topic": 1,
+   "label": "Microplastics eaten by marine fish",
+   "heading": "Fibres dominate in fish, but not all are plastic",
+   "text": "Nine papers, most of them first baseline surveys, report particles in fish and shellfish from the Black Sea, the Sea of Oman, the Gulf of Thailand, Mexico, Peru, Java and the Mediterranean. Almost everywhere, fibres and polyester dominate. Where particles were chemically checked, the results hold up: off Oman, [79% of 120 commercial fish contained confirmed microplastics](https://doi.org/10.1038/s41598-026-75512-1). But in a Peruvian lagoon, [most of the fibres that were chemically tested turned out to be cotton or rayon, not plastic](https://doi.org/10.22034/gjesm.2027.02.07). Counts based only on looking through a microscope can therefore overstate pollution. The 'high risk' scores that several papers report are rough screening estimates built on assumptions.",
+   "n_papers": 9
+  },
+  {
+   "topic": 0,
+   "label": "Microplastics in rivers and reservoirs",
+   "heading": "Timing matters when sampling rivers and estuaries",
+   "text": "This week's river and estuary studies show that when you sample matters. Along the Shanghai coast, [microplastics in surface water nearly tripled between weak and strong tides](https://doi.org/10.1016/j.envpol.2026.129770), while mudflat sediment stayed steady, so a single visit can mislead. An estuary in southwestern India carried more particles during the monsoon. Sediment traps in four Icelandic lakes recorded very variable deposition, slightly higher in winter, which gives a first baseline for sub-Arctic lakes. A Moroccan study reworked old survey data with models instead of collecting new samples.",
+   "n_papers": 5
+  },
+  {
+   "topic": 4,
+   "label": "Plastic waste policy and public action",
+   "heading": "Stopping new plastic may not be enough",
+   "text": "A global model suggests that [halting new plastic inputs by 2050 and removing floating debris may still not stop microplastics from building up](https://doi.org/10.1038/s43247-026-04054-1), because litter already in the sea keeps breaking down. Faster cleanup helps but costs more, an estimated €0.1–5.6 billion a year. In Bangladesh, surveys estimate that about 2,740 tonnes of fishing gear are lost or thrown away each year, and media reports record entangled dolphins, whales and turtles. Other papers look at the global plastics treaty talks, human rights in Namibia, coastal folklore and volunteer clean-ups.",
+   "n_papers": 7
+  },
+  {
+   "topic": 2,
+   "label": "Microplastics in coastal and open seas",
+   "heading": "Small particles fill the Mediterranean water column",
+   "text": "Using sampling designed to avoid contamination, a Mediterranean study found [small microplastics, 20 to 300 micrometres across, in all 75 samples from the surface down to the seabed](https://doi.org/10.1016/j.marpolbul.2026.120754), with no consistent change with depth. At three beaches in Calicut, India, fine particles increased between 2017 and 2025, by roughly 13% a year; the authors call this estimate preliminary. New baselines from Malta, Thai beaches and Indonesian mussels add local data. A map of Thai research shows that air and farm soils are still barely studied.",
+   "n_papers": 6
+  },
+  {
+   "topic": 21,
+   "label": "Urban sources: runoff, air and wastewater",
+   "heading": "Treated wastewater remains a steady source",
+   "text": "A survey of [42 wastewater treatment plants on Türkiye's Aegean and Mediterranean coasts](https://doi.org/10.1016/j.marpolbul.2026.120736) found microplastics, mostly polyester fibres, in the treated water leaving every plant. The average was about 6.5 particles per litre, roughly 4.9 trillion particles a year. Plants with advanced treatment released no fewer than simpler ones, and 14 plants produced 90% of the total, so targeting a few plants could do the most good. In a laundry experiment, washing machines shed more than hand-washing, and liquid detergent released the most. In Barcelona, brake and tyre-wear particles in the air were over three times higher at a busy road than in the city background.",
+   "n_papers": 4
+  },
+  {
+   "topic": 6,
+   "label": "Plastic breakdown, removal and recycling",
+   "heading": "Plastic-eating algae work in the laboratory",
+   "text": "Researchers [engineered a marine microalga to release an enzyme that breaks down plastic](https://doi.org/10.1021/acs.est.6c11387). It steadily broke down PET (polyethylene terephthalate, the plastic in drink bottles). In a laboratory food-chain test, tiny crustaceans kept less plastic in their guts and survived better. A review urges caution: these enzymes work best on pretreated plastic in heated reactors, and the evidence does not support using them to clear scattered plastic from open water. A nutmeg-based additive that makes particles clump together removed 59–71% of test particles, again only in the laboratory.",
+   "n_papers": 4
+  },
+  {
+   "topic": 17,
+   "label": "Freshwater animals and food chain transfer",
+   "heading": "Floating plastic as habitat and trap",
+   "text": "In a field experiment in a lake in Ontario, Canada, [floating plastic was a poorer habitat than floating wood](https://doi.org/10.1098/rspb.2026.1412), with less algae and far fewer small invertebrates. Yet fathead minnows, a small fish, spawned on the plastic and laid larger clutches there. Embryos laid on construction foam developed poorly, which raises the possibility of an 'evolutionary trap', where animals are drawn to something that harms them. Insects in a Himalayan stream carried amounts of plastic that differed between groups. A single-celled predator swallowed plastic-like particles without digesting them.",
+   "n_papers": 3
+  },
+  {
+   "topic": 9,
+   "label": "Detecting debris with satellites and drones",
+   "heading": "Artificial intelligence tested on underwater images",
+   "text": "Despite this topic's name, this week's six papers deal mainly with underwater cameras and sonar rather than satellites. Most are conference papers proposing artificial intelligence models that find or outline debris in existing collections of test images, and they report better accuracy than earlier models. These are tests on carefully prepared data, not trials at sea, so it is still unknown how well the models work in murky real waters. One paper reviews ways of classifying debris, and another describes a salinity sensor with little direct link to debris.",
+   "n_papers": 6
+  },
+  {
+   "topic": 5,
+   "label": "Methods to detect and identify microplastics",
+   "heading": "Many studies skip contamination checks",
+   "text": "A review of 297 studies on plastic eaten by marine animals found that nearly a third did not report the results of blank or air controls, which check whether samples picked up stray particles in the laboratory. The authors tested a simple enclosure that cut airborne particle fallout by about 87%. They also showed that careful microscope work can tell plastic fibres apart from cellulose ones. A robotics paper tested a small uncrewed boat with a pump that draws in surface water to collect microplastics.",
+   "n_papers": 3
+  },
+  {
+   "topic": 10,
+   "label": "Overviews and human health risks",
+   "heading": "Overviews summarise, not test, health concerns",
+   "text": "This week's three overviews, two of them chapters from a new book on microplastics in India, summarise what is already known about sources, sediments and possible health effects; they present no new data. They describe how people are exposed through food and water and list possible harms. However, the evidence for effects on human health is still mostly indirect, so these lists are best read as ideas that still need testing.",
+   "n_papers": 3
+  }
+ ],
+ "also": "Among the other papers, a 228-day field test in Sanggou Bay, China, found that [aquaculture floats made of ABS plastic shed about 73% fewer microplastics than standard polyethylene floats](https://doi.org/10.1016/j.marpolbul.2026.120745), a possible practical fix for fish and shellfish farms. Laboratory scans showed that reefs built by Sabellaria worms trap microplastics in their tubes, so such reefs could act as records of past pollution. Reviews covered plasticisers (chemicals added to make plastic flexible) along Turkish coasts, shellfish, and how microbes interact with plastic. Surveys found that cigarette filters and bags dominated litter on lake beaches around Minsk, and found microplastics in frogs and snakes in China. An East China Sea study proposes a link between microplastics and the sea's uptake of carbon dioxide but does not test it directly.",
+ "n_also": 12,
+ "cited": [
+  {
+   "doi": "10.1016/j.envpol.2026.129770",
+   "title": "Variations in Microplastic Abundance and Composition Between Estuarine Water and Mudflat Sediments Across Spring-Neap Tidal Cycles"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120736",
+   "title": "Microplastic abundance, composition, and emission load in the final effluents of 42 municipal wastewater treatment plants on the Aegean and Mediterranean coasts of Türkiye"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120745",
+   "title": "In situ investigation of microplastic release from mariculture floats: Fragmentation characteristics and environmental associations"
+  },
+  {
+   "doi": "10.1016/j.marpolbul.2026.120754",
+   "title": "Small microplastics (20–300 μm) throughout the Mediterranean water column: Spatial variability without a consistent vertical gradient"
+  },
+  {
+   "doi": "10.1021/acs.est.6c11387",
+   "title": "Engineering a Photosynthetic Marine Microalga into a Living Biocatalyst for Continuous Polyethylene Terephthalate (PET) Degradation"
+  },
+  {
+   "doi": "10.1038/s41598-026-75512-1",
+   "title": "Microplastic contamination in commercially important marine fishes from the Sohar Coast, Sea of Oman: occurrence, characterization, and polymer composition"
+  },
+  {
+   "doi": "10.1038/s43247-026-04054-1",
+   "title": "Halting marine plastic inputs by 2050 is necessary but not sufficient to avoid microplastic accumulation"
+  },
+  {
+   "doi": "10.1098/rspb.2026.1412",
+   "title": "Floating plastic alters nearshore communities and functions as a low-quality habitat in a freshwater lake"
+  },
+  {
+   "doi": "10.22034/gjesm.2027.02.07",
+   "title": "Preliminary ecological risk assessment of microplastics in fish and surface waters of a protected coastal wetland"
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "taxonomy": "v2.0"
+}
